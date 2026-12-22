@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F5F7F8" />
+<title>待处理 · 任务卡版</title>
+<style>
+  :root{
+    --dw:#56BEC1;--teal-d:#3FA8AB;--teal-ink:#17767A;--wash:#EDF7F7;--wash2:#D9EDED;
+    --ink:#0E0F13;--ink-2:#5A5F66;--ink-3:#8F8E93;--line:#EEF1F2;--bg:#F5F7F8;
+    --fulfil:#4E8FAE;--money:#C9922F;--risk:#E9565E;--opp:#56BEC1;
+    --k1:#E9565E;--k2:#D99423;--k3:#56BEC1;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;padding:40px 28px 64px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#E9EBEF;color:var(--ink)}
+  .screen::-webkit-scrollbar{display:none}
+
+  .navbar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 12px;background:#fff;position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line)}
+  .navbar .title{font-size:19px;font-weight:700;letter-spacing:.5px}
+  .iconbtn{width:30px;height:30px;display:grid;place-items:center;font-size:20px;cursor:pointer}
+
+  /* 一级分段 */
+  .switch{background:#fff;padding:12px 16px 12px;position:sticky;top:53px;z-index:29;border-bottom:1px solid var(--line)}
+  .seg{display:flex;background:#F1F3F5;border-radius:11px;padding:3px}
+  .seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:9px 1px;font-size:12px;font-weight:700;color:var(--ink-2);cursor:pointer;transition:.18s;line-height:1.2;white-space:nowrap;position:relative}
+  .seg button b{font-weight:800;margin-left:2px}
+  .seg button.on{background:var(--ink);color:#fff}
+  .seg button.on[data-tab="pre"],.seg button.on[data-tab="post"]{background:var(--ink)}
+  .seg button.on.key{background:linear-gradient(120deg,#1B1F26,#3B2F2F)}
+  .seg button.on[data-tab="opp"]{background:var(--teal-d)}
+
+  /* 二级筛选（无「全部」） */
+  .anchor button{flex:1;border:1px solid transparent;background:#F4F5F7;border-radius:999px;padding:8px 2px;font-size:13px;color:var(--ink-2);font-weight:700;cursor:pointer;white-space:nowrap;transition:.18s}
+  .anchor button b{margin-left:3px}
+  .anchor button.on{color:#fff}
+  .fbar{display:flex;align-items:center;gap:8px;margin:10px 12px 0;background:#EAF4F5;border-radius:10px;padding:8px 12px;font-size:12px;color:var(--ink-2)}
+  .fbar b{font-weight:800;color:var(--ink)}
+  .fbar .fx{margin-left:auto;font-weight:700;color:var(--ink-2);cursor:pointer;font-size:12px}
+
+  /* 分组（经营型 = v1 流程结构） */
+  .group{margin:12px 12px 0;background:#fff;border-radius:14px;overflow:hidden}
+  .g-head{display:flex;align-items:center;gap:10px;padding:14px 14px 12px;cursor:pointer}
+  .g-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:#EEF2F3;flex:0 0 34px}
+  .g-name{font-size:16px;font-weight:700}
+  .g-sub{font-size:11px;color:var(--ink-3);margin-top:2px}
+  .g-count{margin-left:auto;text-align:right}
+  .g-count b{font-size:20px;font-weight:800}
+  .g-count span{display:block;font-size:11px;color:var(--ink-3)}
+  .g-caret{font-size:12px;color:var(--ink-3);transition:.2s;margin-left:6px}
+  .group.fold .g-caret{transform:rotate(-90deg)}
+  .group.fold .g-body{display:none}
+  .flow-chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 12px;border-bottom:1px solid var(--line)}
+  .flow-chips button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:12px;color:var(--ink-2);white-space:nowrap;cursor:pointer;font-weight:600}
+  .flow-chips button b{color:var(--ink);font-weight:700;margin-left:4px}
+  .flow-chips button.on{background:#EDF6F7;font-weight:800}
+  .flow-chips button.on b{color:inherit}
+  .flow{padding:14px 14px 4px;border-bottom:1px dashed var(--line)}
+  .flow:last-child{border-bottom:0}
+  .f-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .f-tag{font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px}
+  .f-title{font-size:14px;font-weight:700}
+
+  /* 卡片 */
+  .card{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+  .card-top{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+  .badge{background:var(--ink);color:#fff;font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px}
+  .badge.t,.badge.r,.badge.o,.badge.b{background:var(--ink)}
+  .state{font-size:13px;color:var(--ink-2);font-weight:600}
+  .due{margin-left:auto;font-size:12px;font-weight:700;white-space:nowrap;color:var(--ink-3)}
+  .due.hot{color:var(--risk)}
+  .due.warm{color:var(--ink-2)}
+  .due.cool{color:var(--ink-3);font-weight:600}
+  .goods{display:flex;gap:10px}
+  .thumb{width:70px;height:70px;border-radius:8px;flex:0 0 70px;background:#F2F3F5;border:1px solid var(--line);display:grid;place-items:center;font-size:26px}
+  .meta{min-width:0;flex:1}
+  .meta .n{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meta .s{font-size:12px;color:var(--ink-3);margin-top:5px}
+  .meta .h{font-size:12px;color:var(--ink-3);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hint{margin-top:10px;background:#F7F8FA;border-radius:8px;padding:8px 10px;font-size:12px;color:var(--ink-2);line-height:1.5}
+  .hint.err{background:#F5F7F8;color:var(--ink-2)}
+  .foot{display:flex;align-items:center;margin-top:12px}
+  .stock{font-size:12px;color:var(--ink-3)}
+  .acts{margin-left:auto;display:flex;gap:8px}
+  .btn{font-size:13px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;cursor:pointer}
+  .btn.pri{background:var(--dw);border-color:var(--dw);color:#fff}
+  .btn.danger{background:var(--dw);border-color:var(--dw);color:#fff}
+  .more{text-align:center;font-size:12px;color:var(--ink-3);padding:2px 0 12px;cursor:pointer}
+
+  /* 成交机会 */
+  .ochips{display:flex;gap:8px;padding:12px 16px;background:#fff;flex-wrap:wrap;border-bottom:1px solid var(--line);position:sticky;top:90px;z-index:28}
+  .ochips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;color:var(--ink-2);font-weight:700;cursor:pointer}
+  .ochips button b{margin-left:4px;color:var(--ink)}
+  .ochips button.on{background:var(--teal-d);border-color:var(--teal-d);color:#fff}
+  .ochips button.on b{color:#fff}
+  .ogrp{margin:12px 12px 0;background:#fff;border-radius:14px;overflow:hidden}
+  .o-head{display:flex;align-items:center;gap:9px;padding:13px 14px;border-bottom:1px solid var(--line)}
+  .o-badge{width:26px;height:26px;border-radius:8px;background:var(--teal-d);color:#fff;display:grid;place-items:center;font-size:14px}
+  .o-name{font-size:15px;font-weight:800}
+  .o-why{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+  .o-count{margin-left:auto;font-size:13px;font-weight:800;color:var(--teal-ink)}
+  .o-count span{font-size:11px;color:var(--ink-3);font-weight:600;margin-left:2px}
+  .basis{margin-top:8px;background:var(--wash);border:1px solid var(--wash2);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--teal-ink);line-height:1.5}
+  .basis b{font-weight:800}
+  .basis .k{font-size:10.5px;font-weight:800;background:var(--opp);color:#fff;padding:2px 6px;border-radius:5px;margin-right:6px}
+  .item{padding:12px 14px;border-bottom:1px solid var(--line)}
+  .item:last-child{border-bottom:0}
+  .i-top{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+  .flow-tag{font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px}
+  .i-title{font-size:13.5px;font-weight:700}
+  .irow{display:flex;gap:10px}
+
+  /* 重要待办 */
+  .k-sort{margin:12px 12px 0;display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink-3)}
+  .k-sort b{color:var(--ink-2);font-weight:700}
+  .kgrp{margin:10px 12px 0;background:#fff;border-radius:14px;overflow:hidden}
+  .kh{display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid var(--line)}
+  .kh .kb{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800;flex:0 0 26px}
+  .kh .khn{font-size:15px;font-weight:800}
+  .kh .khw{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+  .kh .khc{margin-left:auto;font-size:13px;font-weight:800}
+  .krow{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .krow:last-child{border-bottom:0}
+  .km{flex:1;min-width:0}
+  .kt{font-size:13.5px;font-weight:700;line-height:1.4}
+  .kmeta{margin-top:6px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .src{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:5px;background:#F1F3F5;color:var(--ink-2);white-space:nowrap}
+  .why{font-size:11.5px;color:var(--ink-3);line-height:1.4}
+
+
+  /* 重要待办 tab */
+  .src-tag{margin:12px 0 -4px;font-size:11px;color:var(--ink-3);font-weight:700}
+  .flatlist{padding:0 12px}
+  .flatlist .card{margin:10px 0 0}
+  .more-all.in{margin:6px 12px 0}
+  .more-all{margin:2px 0 0;padding:12px 4px 2px;text-align:center;font-size:12.5px;color:var(--ink-3);font-weight:600}
+
+  .ovl{position:absolute;inset:0;background:var(--bg);transform:translateX(100%);transition:transform .26s ease;display:flex;flex-direction:column;z-index:40}
+  .ovl.on{transform:translateX(0)}
+  .p2-scroll{flex:1;overflow-y:auto;scrollbar-width:none}
+  .subtabs{display:flex;gap:22px;padding:12px 16px 0;background:#fff;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+  .subtabs span{font-size:14px;color:var(--ink-3);white-space:nowrap;padding-bottom:11px;cursor:pointer;position:relative;font-weight:600}
+  .subtabs span.on{color:var(--ink);font-weight:800}
+  .subtabs span.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:var(--ink)}
+  .subtabs i.n{font-style:normal;color:var(--ink-2);font-weight:800;margin-left:3px}
+  .tri{display:flex;gap:8px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line)}
+  .tri span{font-size:13px;font-weight:700;color:var(--ink-3);padding:6px 12px;border-radius:8px;cursor:pointer}
+  .tri span.on{background:#F1F4F5;color:var(--ink)}
+  .rulebox{margin:10px 12px 0;background:#F7F8FA;border-radius:10px;padding:11px 13px;font-size:12.5px;color:var(--ink-2);line-height:1.65}
+  .rulebox b{color:var(--teal-ink);font-weight:700}
+  .pay{background:#fff;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .pay-h{display:flex;align-items:center;gap:8px}
+  .pay-h .nm{font-size:14.5px;font-weight:700}
+  .pay-h .odue{margin-left:auto}
+  .pay-b{display:flex;gap:12px;margin-top:12px}
+  .pay-b .thumb{width:74px;height:74px;border-radius:9px;flex:0 0 74px;font-size:28px}
+  .pay-b .info{flex:1;min-width:0}
+  .pay-b .t{font-size:14px;font-weight:600;line-height:1.4}
+  .pay-b .s{font-size:12.5px;color:var(--ink-3);margin-top:5px}
+  .pay-b .m{font-size:12.5px;color:var(--ink-2);margin-top:7px}
+  .pay-b .m b{font-size:15px;font-weight:800;color:var(--ink)}
+  .pay-f{display:flex;align-items:center;margin-top:12px}
+  .pay-f .tagx{font-size:11px;color:var(--teal-ink);border:1px solid var(--wash2);background:var(--wash);border-radius:4px;padding:2px 6px}
+  .pay-f .btn{margin-left:auto}
+  .df-h{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+  .df-h .no{margin-left:auto;font-size:12px;color:var(--ink-3)}
+  .df-link{margin-top:12px;background:#F7F8FA;border-radius:8px;padding:10px 12px;font-size:12.5px;color:var(--ink-2);display:flex;align-items:center}
+  .df-link::after{content:"›";margin-left:auto;color:var(--ink-3);font-size:15px}
+  .p2-scroll::-webkit-scrollbar{display:none}
+  .p2-nav{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+  .p2-nav .title{font-size:18px;font-weight:700}
+  .p2-tabs{display:flex;gap:20px;padding:12px 16px 0;background:#fff;overflow-x:auto;scrollbar-width:none}
+  .p2-tabs::-webkit-scrollbar{display:none}
+  .p2-tabs span{font-size:14.5px;color:var(--ink-3);white-space:nowrap;padding-bottom:10px;cursor:pointer;position:relative}
+  .p2-tabs span.on{color:var(--ink);font-weight:800}
+  .p2-tabs span.on::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:2px;width:22px;height:3px;border-radius:2px;background:var(--ink)}
+  .p2-tabs .n{background:var(--risk);color:#fff;font-size:10px;font-weight:800;padding:1px 5px;border-radius:999px;margin-left:3px;vertical-align:2px}
+  .p2-filters{display:flex;gap:8px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line)}
+  .p2-filters button{border:0;background:#F4F5F6;border-radius:8px;padding:8px 12px;font-size:12.5px;color:var(--ink-2);font-weight:600;cursor:pointer;white-space:nowrap}
+  .p2-filters button i{font-style:normal;margin-left:4px;color:var(--ink-3)}
+  .p2-filters button.warn{background:#FDF0F0;color:#C0392B;font-weight:700}
+  .ord{background:#fff;margin-top:10px;padding:14px 16px}
+  .ord-h{display:flex;align-items:center;font-size:13px;color:var(--ink-2)}
+  .ord-h .st{font-weight:700}
+  .ord-h .no{margin-left:auto;font-size:12px;color:var(--ink-3)}
+  .ord-b{display:flex;gap:12px;margin-top:14px}
+  .ord-b .thumb{width:96px;height:96px;border-radius:10px;flex:0 0 96px;font-size:34px}
+  .ord-i{min-width:0;flex:1}
+  .ord-i .t{font-size:14.5px;font-weight:600;line-height:1.4}
+  .ord-i .sku{font-size:13px;font-weight:600;margin-top:5px}
+  .ord-i .spec{font-size:12.5px;color:var(--ink-3);margin-top:5px}
+  .otags{display:flex;gap:6px;margin-top:8px}
+  .otags i{font-style:normal;font-size:11px;color:var(--teal-ink);border:1px solid var(--wash2);background:var(--wash);border-radius:4px;padding:2px 6px}
+  .ord-i .inc{font-size:12.5px;color:var(--ink-3);margin-top:9px}
+  .ord-i .pr{font-size:13px;color:var(--ink-2);margin-top:5px}
+  .ord-i .pr b{font-size:17px;font-weight:800;color:var(--ink);margin-left:2px}
+  .ord-f{display:flex;align-items:center;margin-top:12px}
+  .odue{font-size:12px;font-weight:700;color:var(--ink-3)}
+  .odue.hot{color:var(--risk)}
+  .odue.warn{color:#A9741A}
+  .ord-f .btn{margin-left:auto}
+  .p2-bar{display:flex;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + 6px)}
+  .p2-bar button{flex:1;border:0;background:transparent;font-size:14px;font-weight:700;color:var(--ink);padding:11px 0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+  .p2-bar button + button{border-left:1px solid var(--line)}
+  .p2-bar em{font-style:normal;font-size:16px}
+  .hintbar{margin:10px 12px 0;background:#FFF8EE;border:1px solid #F5E2C2;border-radius:10px;padding:9px 12px;font-size:12px;color:#8A5A12;display:flex;align-items:center;gap:8px}
+  .hintbar b{font-weight:800}
+  .backtip{font-size:11.5px;color:var(--ink-3)}
+
+  .tail{height:20px}
+
+  /* 右侧说明 */  table{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px}
+  .pill.key{background:var(--ink)}.pill.ops{background:var(--fulfil)}.pill.opp{background:var(--opp)}  .note-box{margin-top:10px;font-size:12.5px;color:var(--ink-3);background:#FAFBFC;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;line-height:1.6}
+  
+
+  /* 任务卡 */
+  .tcard{background:#fff;border-radius:14px;padding:14px;margin:10px 0 0;cursor:pointer;display:flex;flex-direction:column}
+  .tc-row{display:flex;align-items:center;gap:10px}
+  .tc-tag{display:inline-block;align-self:flex-start;margin-bottom:9px;font-size:10.5px;font-weight:700;letter-spacing:.3px;color:var(--teal-ink);background:var(--wash);border-radius:4px;padding:3px 7px}
+  .tc-ico{width:32px;height:32px;border-radius:9px;background:#F1F4F5;display:grid;place-items:center;font-size:16px;flex:0 0 32px}
+  .tc-name{flex:1;min-width:0;font-size:15px;font-weight:800;letter-spacing:.2px;line-height:1.3}
+  .tc-sub2{margin-top:4px;font-size:12.5px;font-weight:600;color:var(--ink-3);letter-spacing:0}
+  .tc-sub{font-size:11.5px;color:var(--ink-3);margin-top:3px}
+  .tc-num{line-height:1.1}
+  .tc-num b{font-size:20px;font-weight:800}
+  .tc-num span{font-size:11px;color:var(--ink-3);margin-left:2px}  .tc-urgent{margin-left:auto;font-size:12px;font-weight:700;color:var(--ink-3);white-space:nowrap;text-align:right;line-height:1.45}  .tc-split{margin-top:13px}
+  .tc-slines{display:grid;gap:10px;padding:1px 0 1px 12px;border-left:2px solid #E3E7EA}
+  .tc-sline{display:flex;align-items:baseline;gap:12px;font-size:12.5px;color:var(--ink-2);line-height:1.25}
+  .tc-prods{margin-top:8px}
+  .tc-more{display:flex;align-items:center;padding:13px 0 2px;font-size:13px;color:var(--ink-2);cursor:pointer}
+  .tc-more .tm-txt{flex:1;min-width:0}
+  .tc-more .tm-all{flex:0 0 auto;color:var(--teal-ink);font-weight:700;font-size:13px;text-align:right}
+  .tc-prod{display:flex;align-items:center;gap:12px;padding:9px 0}
+  .tc-prod + .tc-prod{margin-top:0}
+  .tc-prod .pm{flex:1;min-width:0}
+  .tc-prod .pn{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tc-prod .ps{margin-top:4px;font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tc-prod .ps{margin-top:4px;font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tc-prod .pt{margin-top:6px;font-size:12.5px;font-weight:700;color:var(--ink-3)}
+  .tc-prod .pt.hot{color:var(--risk)}
+  .pbtn{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--teal-ink);background:transparent;border:0;padding:0;cursor:pointer;white-space:nowrap}
+  .tc-prod .pi{width:40px;height:40px;border-radius:10px;background:#F4F5F7;border:0;display:grid;place-items:center;font-size:20px;flex:0 0 40px}
+  .tc-sline .tx{flex:1;min-width:0}
+  .tc-sline .cnt{margin-right:5px;font-weight:500;color:var(--ink-3)}
+  .tc-sline b{font-weight:800;color:var(--ink-2)}
+  .tc-sline.hot{color:var(--risk)}
+  .tc-sline.hot .cnt{color:var(--risk);font-weight:600;opacity:.85}
+  .tc-sline.hot b{color:var(--risk)}
+  .tc-quick{flex:0 0 auto;font-size:12.5px;font-weight:700;color:var(--teal-ink);cursor:pointer;white-space:nowrap;padding-left:2px}
+  .tc-quick::after{content:" ›";font-weight:800}
+  .tc-split span.r{color:var(--risk);font-weight:700}
+  .tc-split .dot{margin:0 6px;color:var(--line)}
+  .tc-note{margin-top:12px;background:#F7F8FA;border-radius:8px;padding:8px 10px;font-size:12px;color:var(--ink-2);line-height:1.5}
+  .tc-note.basis{background:var(--wash);border:1px solid var(--wash2);color:var(--teal-ink)}
+  .tc-note b{font-weight:700;color:inherit}
+  .tc-note b.hot{color:var(--risk);font-weight:800}
+  .tc-foot{display:flex;align-items:center;margin-top:13px}
+  .tc-amount{font-size:12px;color:var(--ink-3)}
+  .tc-fee{font-size:12px;color:var(--ink-3);white-space:nowrap;align-self:center}
+  .tc-fee b{font-size:15.5px;font-weight:800;color:var(--ink);margin-left:5px;letter-spacing:.2px}
+  .tc-acts{gap:12px}
+  .tc-acts{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .tc-due{margin-left:auto;flex:0 0 auto}
+  .tc-due{font-size:12.5px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+  .tc-due.hot{color:var(--risk)}
+
+  .statusbar{display:flex;align-items:center;justify-content:space-between;padding:14px 22px 6px;font-size:15px;font-weight:600;background:#fff}
+  .statusbar .mid{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600}
+  .logo-dot{width:18px;height:18px;border-radius:5px;background:var(--ink);color:#fff;font-size:9px;display:grid;place-items:center;font-weight:700}
+  .statusbar .right{display:flex;align-items:center;gap:6px}
+  .bat{border:1.5px solid var(--ink);border-radius:4px;padding:0 3px;font-size:10px;line-height:13px}
+
+  /* ===== 机会分组卡 ===== */
+  .og{background:#fff;border-radius:14px;margin:12px -12px 0;padding:2px 16px 14px}
+  .og-h{display:flex;align-items:center;gap:10px;padding:16px 0 12px;cursor:pointer}
+  .og-tag{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--teal-ink);background:var(--wash);border-radius:5px;padding:3px 7px;white-space:nowrap}
+  .og-t{flex:1;min-width:0;font-size:13.5px;color:var(--ink);line-height:1.45}
+  .og-t b{font-weight:800}
+  .og-t i{font-style:normal;color:var(--teal-ink);font-weight:800}
+  .og-c{flex:0 0 auto;color:#C6CCD2;font-size:17px;line-height:1.3}
+  .oi{display:flex;align-items:flex-start;gap:12px;padding:15px 0}
+  .oi + .oi{border-top:1px solid #F2F4F6}
+  .oi .ot{flex:0 0 42px;width:42px;height:42px;border-radius:9px;background:#F2F3F5;display:grid;place-items:center;font-size:20px;margin-top:1px}
+  .oi .om{flex:1;min-width:0;padding-top:2px}
+  .oi .on{font-size:14px;font-weight:600;color:var(--ink);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .oi .os{margin-top:6px;font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .oi .or{flex:0 0 auto;text-align:right;padding-left:6px;min-width:96px}
+  .oi .ov{font-size:14.5px;font-weight:800;color:var(--teal-ink);line-height:1.25;white-space:nowrap}
+  .oi .ol{display:inline;font-size:11px;font-weight:500;color:var(--ink-3);margin-right:6px}
+  .oi .ob{display:inline-block;margin-top:9px;font-size:12.5px;font-weight:700;color:var(--teal-ink);background:#fff;border:1px solid #C6E4E2;border-radius:8px;padding:5px 14px;cursor:pointer;white-space:nowrap}
+
+  /* ===== 纯手机端 ===== */
+  body{margin:0;padding:28px 0 40px;background:#E9EBEF;display:flex;justify-content:center;min-height:100vh}
+  .phone{width:390px;flex:none;background:var(--bg);border-radius:40px;
+         box-shadow:0 24px 60px rgba(20,26,36,.22),0 0 0 11px #101318;overflow:hidden;position:relative}
+  .screen{height:844px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+  .screen::-webkit-scrollbar{display:none}
+  @media (max-width:460px){
+    body{padding:0;background:var(--bg)}
+    .phone{width:100%;border-radius:0;box-shadow:none}
+    .screen{height:100vh;height:100dvh}
+    .statusbar{display:none}
+  }
+</style>
+</head>
+<body>
+
+
+  <div class="phone"><div class="screen" id="screen">
+    <div class="statusbar"><div>15:25</div><div class="mid"><span class="logo-dot">得</span>得物App</div>
+      <div class="right"><svg width="17" height="11" viewBox="0 0 17 11" fill="#0E0F13"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><span class="bat">94</span></div></div>
+    <div class="navbar"><div class="iconbtn">‹</div><div class="title">待处理</div><div class="iconbtn" style="visibility:hidden">⌕</div></div>
+    <div id="tabs"></div><div id="groups"></div><div class="tail"></div>
+  </div>
+    <div class="ovl" data-view="orders">
+      <div class="statusbar"><div>13:28</div><div class="mid"><span class="logo-dot">得</span>得物App</div>
+        <div class="right"><svg width="17" height="11" viewBox="0 0 17 11" fill="#0E0F13"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><span class="bat">47</span></div></div>
+      <div class="p2-nav"><div class="iconbtn" data-back="1">‹</div><div class="title">订单管理</div>
+        <div style="display:flex"><div class="iconbtn" style="font-size:17px;visibility:hidden">⌕</div><div class="iconbtn" style="font-size:15px">🗒</div></div></div>
+      <div class="p2-scroll">
+        <div class="p2-tabs"><span>待买家付款</span><span class="on">待发货<i class="n">6</i></span><span>已发货</span><span>交易成功</span><span>交易关闭</span></div>
+        <div class="p2-filters"><button>排序<i>⌄</i></button><button>出售类型<i>⌄</i></button><button class="warn">发货超时 (2)</button></div>
+        <div class="hintbar"><b>今天必须发出 1 单</b>，另有 3 单明天内到期<span class="backtip" style="margin-left:auto">按剩余时限排序</span></div>
+        <div id="ordList"></div>
+      </div>
+      <div class="p2-bar"><button><em>▣</em>批量处理</button><button><em>🧾</em>发货单</button></div>
+    </div>
+    <div class="ovl" data-view="pay">
+      <div class="statusbar"><div>15:25</div><div class="mid"><span class="logo-dot">得</span>得物App</div>
+        <div class="right"><svg width="17" height="11" viewBox="0 0 17 11" fill="#0E0F13"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><span class="bat">94</span></div></div>
+      <div class="p2-nav"><div class="iconbtn" data-back="1">‹</div><div class="title">在售管理</div><div class="iconbtn" style="font-size:17px;visibility:hidden">⌕</div></div>
+      <div class="p2-tabs"><span class="on">待处理<i class="n">99+</i></span><span>出售中</span><span>已售罄</span><span>已取消</span><span style="margin-left:auto">筛选 ⌗</span></div>
+      <div class="subtabs"><span class="on">待支付</span><span>待发货入仓</span><span>瑕疵待处理<i class="n">17</i></span><span>待出价<i class="n">989</i></span></div>
+      <div class="p2-scroll">
+        <div class="p2-filters"><button>预付款状态<i>⌄</i></button><button>保证金类型<i>⌄</i></button></div>
+        <div class="hintbar"><b>9 单待支付</b>，剩 20 分钟未缴将取消出价单与入仓单<span class="backtip" style="margin-left:auto">可批量支付</span></div>
+        <div id="payList"></div>
+      </div>
+      <div class="p2-bar"><button><em>▣</em>批量处理</button><button><em>⚡</em>一键操作更轻松</button></div>
+    </div>
+    <div class="ovl" data-view="defect">
+      <div class="statusbar"><div>15:25</div><div class="mid"><span class="logo-dot">得</span>得物App</div>
+        <div class="right"><svg width="17" height="11" viewBox="0 0 17 11" fill="#0E0F13"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><span class="bat">94</span></div></div>
+      <div class="p2-nav"><div class="iconbtn" data-back="1">‹</div><div class="title">在售管理</div><div class="iconbtn" style="font-size:17px;visibility:hidden">⌕</div></div>
+      <div class="p2-tabs"><span class="on">待处理<i class="n">99+</i></span><span>出售中</span><span>已售罄</span><span>已取消</span><span style="margin-left:auto">筛选 ⌗</span></div>
+      <div class="subtabs"><span>待支付</span><span>待发货入仓</span><span class="on">瑕疵待处理<i class="n">17</i></span><span>待出价<i class="n">989</i></span></div>
+      <div class="p2-scroll">
+        <div class="tri"><span class="on">商品库存</span><span>退回单</span><span>商品核实记录</span></div>
+        <div class="rulebox">以下商品质检有瑕疵（<b>质量等级说明</b>），您可以选择出价至 95 分（得物同步曝光）或转至分销售卖<br><b>预估总仓储费 0 元</b></div>
+        <div class="hintbar"><b>11 单待处理</b>，最早剩 21 小时 50 分<span class="backtip" style="margin-left:auto">可批量出价 / 批量取回</span></div>
+        <div id="defectList"></div>
+      </div>
+      <div class="p2-bar"><button><em>↩</em>批量取回</button><button><em>🏷</em>批量出价</button></div>
+    </div>
+  </div>
+
+  </div>
+
+<script>
+const TASKS=[
+ {id:"ship",tab:"pre",kt:1,nav:"orders",lv:"订单待发货",name:"6 单待发货给买家",icon:"📦",unit:"单",count:6,earliest:"剩 2 小时 18 分",eh:2.3,spread:[1,3,2],later:"12月20日",quick:"立即发货",items:[{icon:"👟",n:"得物限定运动休闲鞋 39 码",t:"2 小时 18 分",hot:true},{icon:"🧢",n:"潮流刺绣棒球帽 均码",t:"3 小时 29 分",hot:true}],more:"还有 4 单待发货",nav2:"orders",thumbs:["👟","🧢","👜"],stackLabel:"6 件商品",noFoot:true,act:"批量发货",batch:true},
+ {id:"bond",tab:"pre",kt:1,nav:"pay",lv:"待缴出价保证金",name:"6 单待缴纳出价保证金",icon:"⚖️",unit:"单",count:6,earliest:"剩 20 分钟",eh:0.33,spread:[6,0,0],thumbs:["⚖️"],stackLabel:"3 件商品",noDue:true,note:"您即将有 6 笔出价单被取消，最近 1 笔将在 <b class='hot'>20 分钟</b>内被取消，未在规定时间内缴纳出价保证金，预计损失 <b>¥5,836</b>，请尽快缴纳",amount:"总计需缴纳 ¥1,200",act:"去缴纳"},
+ {id:"defect",tab:"pre",kt:2,lv:"待处理瑕疵商品",name:"11 件瑕疵品待处理",sub:"可转至其他渠道售卖",icon:"🔍",unit:"件",count:11,earliest:"剩 21 小时 50 分",eh:21.8,spread:[0,4,7],later:"12月22日",quick:"立即处理",items:[{icon:"👟",n:"篮球鞋造数 Pt752RqZqg",t:"21 小时 50 分",sfx:"后退回",hot:true},{icon:"👜",n:"单肩斜挎包 中号",t:"22 小时 30 分",sfx:"后退回",hot:true}],more:"还有 9 件待处理",nav2:"defect",thumbs:["👟","👜","⌚"],stackLabel:"鞋盒挤压 · 轻微色差",noFoot:true,act:"去处理",nav:"defect",batch:true},
+ {id:"inbond",tab:"pre",kt:1,lv:"待缴入仓保证金",name:"3 单待缴纳入仓保证金",icon:"🏬",unit:"单",count:3,earliest:"剩 20 分钟",eh:0.33,spread:[3,0,0],thumbs:["🏬"],stackLabel:"3 件商品",noDue:true,note:"您即将有 3 笔入仓单被取消，最近 1 笔将在 <b class='hot'>20 分钟</b>内被取消，未在规定时间内缴纳入仓保证金，预计损失 <b>¥12,600</b>，请尽快缴纳",amount:"总计需缴纳 ¥5,000",act:"去缴纳",nav:"pay"},
+ {id:"restock",tab:"pre",kt:2,lv:"入仓单待发货",name:"4 单待发货入仓",icon:"📥",unit:"单",count:4,earliest:"剩 20 小时 15 分",eh:20.25,spread:[0,0,4],later:"12月18日",quick:"立即发货",items:[{icon:"📦",n:"篮球鞋造数 Wal1TgVL8U",t:"20 小时 15 分",hot:true},{icon:"👟",n:"篮球鞋造数 Pt752RqZqg",t:"23 小时 40 分",hot:true}],more:"还有 2 单待发货入仓",nav2:"orders",thumbs:["📦","👟","🧢"],stackLabel:"共 32 件商品",noFoot:true,act:"批量发货",batch:true},
+ {id:"pay",tab:"post",lv:"缴款单",name:"4 单缴款单待缴纳",icon:"💳",unit:"笔",count:4,noDue:true,note:"您有 4 笔平台服务费缴款单待缴纳，最近 1 笔将在 3 天后到期，逾期未缴将从货款余额中扣除，请尽快缴纳",amount:"需缴纳总额 ¥4,180",act:"去缴纳",batch:true},
+{id:"viol",tab:"pre",kt:1,lv:"违规单待处理",name:"4 单违规单待处理",icon:"⚠️",unit:"单",count:4,noDue:true,
+   note:"您有 4 单违规单可处理，其中 <b>1 单可申诉</b>，<b>3 单可整改</b>。认可判罚可去整改，通过后处罚撤销；不认可判罚可去申诉。整改与申诉二选一",act:"去处理"},
+ {id:"price",tab:"opp",kt:3,gain:"出价优化",lv:"调价",name:"7 个 SKU 建议调价",icon:"🏷️",unit:"个 SKU",count:7,kind:"opp",urgentLabel:"价差最高 ¥12",spread:null,thumbs:["👟","🎧","👜"],stackLabel:"3 个 SKU 曝光下滑",note:"同 SKU 近 7 天成交均价 <b>¥149</b>，你的出价高于参考 <b>¥5</b>，曝光下降 38%",act:"去调价",batch:true},
+ {id:"replen",tab:"opp",kt:3,lv:"补货",name:"4 个 SKU 待补货",icon:"📦",unit:"个 SKU",count:4,kind:"opp",gain:"补货机会",urgentLabel:"2 个已售罄",spread:null,thumbs:["👟","🧢","🧴"],stackLabel:"7天销量 3,240",note:"售罄商品在售链接即将失效，近 7 天销量 <b>3,240</b>",act:"去补货",batch:true},
+ {id:"offer",tab:"opp",kt:3,lv:"响应还价",name:"5 单还价待响应",icon:"🤝",unit:"单",count:5,kind:"opp",urgentLabel:"剩 17 小时 40 分",gain:"限时机会",quick:"快速响应",items:[{icon:"👟",n:"得物限定运动休闲鞋 39 码",t:"2 小时 40 分",hot:true},{icon:"👜",n:"单肩斜挎包 中号",t:"5 小时 15 分",hot:true}],rest:["2 单明天到期"],eh:17.7,spread:null,thumbs:["👟","👜","🧢"],stackLabel:"还价总额 ¥4,120",note:"其中 1 位买家近 30 天成交 <b>4</b> 单，超时还价将失效，还价总额 <b>¥4,120</b>",act:"立即变现",batch:true},
+ {id:"subsidy",tab:"opp",gain:"活动流量",lv:"得物直补",name:"2 个活动待报名得物直补",icon:"🎯",unit:"个活动",count:2,kind:"opp",urgentLabel:"报名截止剩 2 天",spread:null,thumbs:["⛺","🧣"],stackLabel:"剩余名额 240",note:"同分类上期活动报名商品 <b>1,860</b> 个，本次剩余名额 <b>240</b>，报名截止剩 2 天",act:"去报名",batch:true}
+];
+const DEFECTS=[
+ {no:"P26103943860546",t:"da Nike 男女同款 爆款商务英伦国风德训鞋",sku:"nike-a3S0VfW",spec:"42 数量×1",icon:"👟",grade:"95 分",due:"剩 21 小时 50 分",cls:"hot",def:"鞋盒挤压"},
+ {no:"P26104041680248",t:"da Nike 男女同款 爆款商务英伦国风德训鞋",sku:"nike-a3S0VfW",spec:"40 数量×1",icon:"👟",grade:"90 分",due:"剩 21 小时 50 分",cls:"hot",def:"轻微色差"},
+ {no:"P26104041680312",t:"单肩斜挎包 中号",sku:"BAG-SL-011",spec:"棕色 数量×1",icon:"👜",grade:"95 分",due:"12月22日前超时",cls:"",def:"线头外露"}
+];
+const PAYS=[
+ {t:"篮球鞋造数 Wal1TgVL8U",sku:"WAL1TG8U-002",spec:"套装 2 数量×2 · 出价 ¥154",icon:"👟",amt:"¥400",due:"剩 20 分钟",cls:"hot",tag:"出价保证金"},
+ {t:"篮球鞋造数 Pt752RqZqg",sku:"PT752RQ-009",spec:"套装 2 数量×1 · 出价 ¥154",icon:"👟",amt:"¥200",due:"剩 20 分钟",cls:"hot",tag:"出价保证金"},
+ {t:"无线降噪耳机 尊享版",sku:"EAR-PRO-001",spec:"套装 1 数量×3 · 出价 ¥689",icon:"🎧",amt:"¥300",due:"剩 20 分钟",cls:"hot",tag:"出价保证金"},
+ {t:"潮流刺绣棒球帽 均码",sku:"CAP-EMB-002",spec:"黑色 / 均码 数量×1 · 出价 ¥179",icon:"🧢",amt:"¥100",due:"剩 20 分钟",cls:"hot",tag:"出价保证金"},
+ {t:"针织围巾 冬季款",sku:"SCF-WIN-006",spec:"灰色 数量×1 · 出价 ¥129",icon:"🧣",amt:"¥100",due:"剩 20 分钟",cls:"hot",tag:"出价保证金"},
+ {t:"篮球鞋造数 Wal1TgVL8U",sku:"WAL1TG8U-011",spec:"套装 1 数量×1 · 出价 ¥154",icon:"👟",amt:"¥200",due:"剩 20 分钟",cls:"hot",tag:"出价保证金"},
+ {t:"入仓服务保证金 · 标准档",sku:"DEP-STD-001",spec:"3 件商品 · 待申请入仓",icon:"🏬",amt:"¥2,000",due:"剩 20 分钟",cls:"hot",tag:"入仓保证金"},
+ {t:"入仓服务保证金 · 标准档",sku:"DEP-STD-002",spec:"2 件商品 · 待申请入仓",icon:"📦",amt:"¥1,800",due:"剩 20 分钟",cls:"hot",tag:"入仓保证金"},
+ {t:"入仓服务保证金 · 标准档",sku:"DEP-STD-003",spec:"1 件商品 · 待申请入仓",icon:"🧢",amt:"¥1,200",due:"剩 20 分钟",cls:"hot",tag:"入仓保证金"}
+];
+const ORDERS=[
+ {no:"110105775738500375",t:"现货 nike-tBsOi9Y",sku:"nike-tBsOi9Y001",spec:"35 数量×1",icon:"👟",tags:["取消转入仓","履约无忧"],inc:"预计收入 ¥989.72",price:"999",due:"剩 2 小时 18 分",cls:"hot"},
+ {no:"110105775764361254",t:"现货 testMEINUO555-看风控审核1",sku:"testMEINUO555",spec:"这个没有库存 数量×1",icon:"👕",tags:["取消转入仓","履约无忧"],inc:"预计收入 ¥589.72",price:"599",due:"剩 3 小时 40 分",cls:"hot"},
+ {no:"110105775765181254",t:"得物限定运动休闲鞋",sku:"WAL1TG8U-039",spec:"白色 / 39 数量×1",icon:"👟",tags:["履约无忧"],inc:"预计收入 ¥800.10",price:"899",due:"剩 5 小时 20 分",cls:"hot"},
+ {no:"110105775765181255",t:"潮流刺绣棒球帽",sku:"CAP-EMB-002",spec:"黑色 / 均码 数量×1",icon:"🧢",tags:["取消转入仓"],inc:"预计收入 ¥322.14",price:"358",due:"剩 7 小时 30 分",cls:"hot"},
+ {no:"110105775765181256",t:"单肩斜挎包 中号",sku:"BAG-SL-011",spec:"棕色 数量×1",icon:"👜",tags:["履约无忧"],inc:"预计收入 ¥1,386.00",price:"1,540",due:"明天超时",cls:"warn"},
+ {no:"110105775765181257",t:"联名款连帽卫衣",sku:"HDY-LK-014",spec:"灰色 / L 数量×1",icon:"🧥",tags:[],inc:"预计收入 ¥719.10",price:"799",due:"12月20日前超时",cls:""}
+];
+const TABS=[{id:"key",lv:"重要待办"},{id:"biz",lv:"买卖经营"},{id:"opp",lv:"成交机会"}];
+const FLAT=window.FLAT===true;
+let tab=window.INIT_TAB||"key";
+const inBiz=t=>t.tab==="pre"||t.tab==="post";
+const cnt=id=>id==="key"?TASKS.filter(t=>t.kt).length:(id==="opp"?OPP_GROUPS.length:(id==="biz"?TASKS.filter(inBiz).length:TASKS.filter(t=>t.tab===id).length));
+const by=(a,b)=>a.eh-b.eh;
+
+function taskCard(t,inKey){
+  const sp=t.spread||[];
+  const nz=sp.filter(x=>x>0).length;
+  const onlyLate=nz===1&&sp[2]>0;
+  const show=t.count>1&&(nz>1||onlyLate);
+  const label=i=>i===2?`${t.later}前超时`:i===0?"今天超时":"明天超时";
+    const ql=t.quick?`<span class="tc-quick">${t.quick}</span>`:"";
+  const rest=t.more?`<div class="tc-more"><span class="tm-txt">${t.more}</span><span class="tm-all">查看全部</span></div>`:"";
+  const is24=s=>{const m=String(s).match(/(\d+)\s*小时(?:\s*(\d+)\s*分)?/);if(m)return +m[1]+(+ (m[2]||0)/60)<=24;const d=String(s).match(/(\d+)\s*天/);return d?+d[1]*24<=24:false};
+  const rows=(t.items||[]).map(o=>`<div class="tc-prod"><span class="pi">${o.icon}</span><div class="pm"><div class="pn">${o.n}</div>${o.s?`<div class="ps">${o.s}</div>`:""}<div class="pt ${(o.hot||is24(o.t))?"hot":""}">${o.t}${o.sfx||"后超时"}</div></div><button class="pbtn">${t.quick||"立即处理"}</button></div>`).join("");
+  const lines=t.lines?t.lines.map(l=>`<div class="tc-sline ${(l.hot||is24(l.txt))?"hot":""}"><span class="tx"><span class="cnt">${l.n} ${t.unit}</span><b>${l.txt}</b></span>${l.hot?ql:""}</div>`).join("")
+    :[0,1,2].filter(i=>sp[i]>0).map(i=>{const hot=sp[0]>0&&i===0;return `<div class="tc-sline ${hot?"hot":""}"><span class="tx"><span class="cnt">${sp[i]} ${t.unit}</span><b>${label(i)}</b></span>${hot?ql:""}</div>`}).join("");
+  const split=t.items?`<div class="tc-prods">${rows}${rest}</div>`:((show||t.lines)?`<div class="tc-split"><div class="tc-slines">${lines}</div></div>`:"");
+      const av=t.amount?(t.amount.match(/¥[\d,]+/)||[])[0]:"";
+  const al=av?t.amount.replace(/¥[\d,]+$/,"").trim():"";
+  const amt=av?`<span class="tc-fee">${al}<b>${av}</b></span>`:"";
+  return `<div class="tcard" ${t.nav?`data-nav="${t.nav}"`:""}>
+    ${inKey&&t.kind==="opp"?`<div class="tc-tag">成交机会</div>`:""}
+    <div class="tc-row">
+      <div class="tc-ico">${t.icon}</div>
+      <div class="tc-name">${t.name||t.lv}${t.sub?`<div class="tc-sub2">${t.sub}</div>`:""}</div>
+      ${(show||t.lines||t.noDue)?"":`<div class="tc-due ${t.eh&&t.eh<=24?"hot":""}">${t.earliest||t.urgentLabel||""}</div>`}
+    </div>
+    ${split}
+    ${t.note?`<div class="tc-note ${t.kind==="opp"?"basis":""}">${t.kind==="opp"?"<b>依据 </b>":""}${t.note}</div>`:""}
+    ${t.noFoot?"":`<div class="tc-foot"><span class="tc-acts">${amt}<button class="btn pri">${t.act}</button></span></div>`}
+  </div>`;
+}
+
+function switchRow(active){
+  const urgent=TASKS.filter(t=>t.kt===1).some(t=>t.eh<=6);
+  return `<div class="switch"><div class="seg">
+    ${TABS.map(b=>`<button data-tab="${b.id}" class="${active===b.id?"on"+(b.id==="key"?" key":""):""}">${b.id==="key"&&urgent?'<span class="sdot"></span>':''}${b.lv}<b>${cnt(b.id)}</b></button>`).join("")}
+  </div></div>`;
+}
+const KEY_OPP=["price","offer","replen"];
+const OPP_GROUPS=[
+ {id:"price",tag:"动销预警",head:'<b>7</b> 个 SKU 动销偏慢，降 <i>¥12</i> 可优先成交',count:7,items:[
+   {t:"👟",n:"得物限定运动休闲鞋 39 码",s:"现货 · 我的出价 ¥899",l:"可动销价",v:"¥820",b:"去调价"},
+   {t:"👟",n:"篮球鞋造数 Pt752RqZqg 42",s:"入仓 · 我的出价 ¥1,099",l:"可动销价",v:"¥1,045",b:"去调价"},
+   {t:"🎧",n:"无线降噪耳机 尊享版",s:"现货 · 我的出价 ¥1,299",l:"可动销价",v:"¥1,280",b:"去调价"}]},
+ {id:"offer",tag:"响应还价",head:'<b>5</b> 单还价可立即变现，总计可赚 <i>¥4,120</i>',count:5,items:[
+   {t:"👟",n:"得物限定运动休闲鞋 39 码",s:"最高还价 ¥1,599",l:"预计收入",v:"¥2,998",b:"去响应"},
+   {t:"👟",n:"篮球鞋造数 Wal1TgVL8U 42",s:"最高还价 ¥1,499",l:"预计收入",v:"¥2,799",b:"去响应"},
+   {t:"👜",n:"单肩斜挎包 中号",s:"最高还价 ¥1,299",l:"预计收入",v:"¥1,202",b:"去响应"}]},
+ {id:"replen",tag:"补货预警",head:'<b>4</b> 款商品待补货，预计总收益 <i>¥7,899</i>',count:4,items:[
+   {t:"👟",n:"得物限定运动休闲鞋 39 码",s:"低库存 · 剩 3 件",l:"预估收益",v:"¥2,899",b:"去补货"},
+   {t:"🧢",n:"潮流刺绣棒球帽 均码",s:"平台缺货",l:"预估收益",v:"¥2,780",b:"去补货"},
+   {t:"🧴",n:"精华套装 50 mL×2",s:"低库存 · 剩 1 件",l:"预估收益",v:"¥2,220",b:"去补货"}]},
+ {id:"subsidy",tag:"得物直补",head:'<b>2</b> 个活动可报名，可享 <i>大促曝光</i>',count:2,items:[
+   {t:"🧥",n:"户外机能冲锋衣 L 码",s:"现货 · 我的出价 ¥1,299",l:"可享权益",v:"大促曝光+120%",b:"去报名"},
+   {t:"🧣",n:"针织围巾 均码",s:"入仓 · 我的出价 ¥359",l:"可享权益",v:"大促曝光+130%",b:"去报名"},
+   {t:"⛺",n:"露营天幕 三人份",s:"入仓 · 我的出价 ¥899",l:"可享权益",v:"大促曝光+150%",b:"去报名"}]}
+];
+const groupCard=g=>`
+ <div class="og">
+   <div class="og-h"><span class="og-tag">${g.tag}</span><span class="og-t">${g.head}</span><span class="og-c">›</span></div>
+   ${g.items.map(i=>`<div class="oi"><span class="ot">${i.t}</span><div class="om"><div class="on">${i.n}</div><div class="os">${i.s}</div></div><div class="or"><div class="ov"><span class="ol">${i.l}</span>${i.v}</div><button class="ob">${i.b}</button></div></div>`).join("")}
+ </div>`;
+const oppGroups=()=>OPP_GROUPS.map(groupCard).join("") + `<div class="more-all">共 ${OPP_GROUPS.length} 类机会 · ${OPP_GROUPS.reduce((s,g)=>s+g.count,0)} 项</div>`;;
+
+function blockFor(id){
+  if(id==="key"){
+    const ops=TASKS.filter(t=>t.kt&&t.kind!=="opp").sort(by);
+    const groups=OPP_GROUPS.filter(g=>KEY_OPP.includes(g.id)).map(groupCard).join("");
+    return ops.map(t=>taskCard(t)).join("")+groups+`<div class="more-all">共 ${ops.length+OPP_GROUPS.filter(g=>KEY_OPP.includes(g.id)).length} 个任务</div>`;
+  }
+  if(id==="opp") return oppGroups();
+  const list=id==="biz"?TASKS.filter(inBiz).sort(by):TASKS.filter(t=>t.tab===id).sort(by);
+  return list.map(t=>taskCard(t)).join("")+`<div class="more-all">共 ${list.length} 个任务</div>`;
+}
+function renderDefects(){
+  document.getElementById("defectList").innerHTML=DEFECTS.map(d=>`
+   <div class="pay">
+     <div class="df-h"><span class="badge">入仓</span><span>待处理[DK]</span><span class="no">${d.no}</span></div>
+     <div class="pay-b">
+       <div class="thumb">${d.icon}</div>
+       <div class="info"><div class="t">${d.t}</div><div class="s">${d.spec}</div><div class="s">${d.sku}</div></div>
+     </div>
+     <div class="df-link">商品质检瑕疵 · ${d.def}</div>
+     <div class="pay-f"><span class="odue ${d.cls}">${d.due}</span><button class="btn">转至分销售卖</button><button class="btn pri" style="margin-left:8px">继续出售</button></div>
+   </div>`).join("");
+}
+
+function renderPays(){
+  document.getElementById("payList").innerHTML=PAYS.map(p=>`
+   <div class="pay">
+     <div class="pay-h"><span class="nm">待支付</span><span class="odue ${p.cls}">${p.due}</span></div>
+     <div class="pay-b">
+       <div class="thumb">${p.icon}</div>
+       <div class="info"><div class="t">${p.t}</div><div class="s">${p.sku}</div><div class="s">${p.spec}</div>
+         <div class="m">需缴纳 <b>${p.amt}</b></div></div>
+     </div>
+     <div class="pay-f"><span class="tagx">${p.tag}</span><button class="btn">保证金规则</button><button class="btn pri" style="margin-left:8px">去支付</button></div>
+   </div>`).join("");
+}
+
+function renderOrders(){
+  document.getElementById("ordList").innerHTML=ORDERS.map(o=>`
+   <div class="ord">
+     <div class="ord-h"><span class="st">待发货</span><span class="no">订单号：${o.no}</span></div>
+     <div class="ord-b">
+       <div class="thumb">${o.icon}</div>
+       <div class="ord-i">
+         <div class="t">${o.t}</div><div class="sku">${o.sku}</div><div class="spec">${o.spec}</div>
+         ${o.tags.length?`<div class="otags">${o.tags.map(x=>`<i>${x}</i>`).join("")}</div>`:""}
+         <div class="inc">${o.inc}</div>
+         <div class="pr">出售价格 <b>¥${o.price}</b></div>
+       </div>
+     </div>
+     <div class="ord-f"><span class="odue ${o.cls}">${o.due}</span><button class="btn">无法发货报备</button><button class="btn pri" style="margin-left:8px">去发货</button></div>
+   </div>`).join("");
+}
+
+function render(){
+  if(FLAT){ tabsEl.innerHTML=switchRow("key"); groupsEl.innerHTML=["key","biz","opp"].map(id=>switchRow(id)+(id==="opp"?blockFor(id):`<div class="flatlist">${blockFor(id)}</div>`)).join(""); }
+  else{ tabsEl.innerHTML=switchRow(tab); groupsEl.innerHTML=`<div class="flatlist">${blockFor(tab)}</div>`; }
+}
+const tabsEl=document.getElementById("tabs"), groupsEl=document.getElementById("groups");
+renderOrders();
+renderPays();
+renderDefects();
+render();
+function openView(v){ document.querySelectorAll(".ovl").forEach(o=>o.classList.toggle("on",o.dataset.view===v)); }
+document.querySelector(".phone").addEventListener("click",e=>{ if(e.target.closest("[data-back]")) openView(""); });
+[tabsEl,groupsEl].forEach(el=>el.addEventListener("click",e=>{
+  const t=e.target.closest("[data-tab]"); if(t){ tab=t.dataset.tab; render(); document.getElementById("screen").scrollTo({top:0}); return; }
+  const nav=e.target.closest("[data-nav]");
+  if(nav){ openView(nav.dataset.nav); return; }
+  if(e.target.closest("[data-back]")) openView("");
+}));
+</script>
+</body>
+</html>
