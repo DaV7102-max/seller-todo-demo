@@ -27,14 +27,14 @@
 
 ## 部署到 GitHub Pages
 
-1. 在 GitHub 新建仓库（建议 **Private**，本 Demo 含内部业务规则）
+1. 仓库：https://github.com/DaV7102-max/seller-todo-demo（Public）
 2. 上传本目录全部文件到仓库根目录
-3. **Settings → Pages** → Source 选 `Deploy from a branch`，分支 `main` / 目录 `/(root)` → Save
-4. 约 1 分钟后访问 `https://<用户名>.github.io/<仓库名>/`
+已开启 GitHub Pages（branch `main` / root），访问地址：
 
-私有仓库要 Pages 需 GitHub Pro；不想付费可把仓库设为 Public，或改用公司内网静态托管。
+- 手机版原型：https://dav7102-max.github.io/seller-todo-demo/
+- 带设计说明版：https://dav7102-max.github.io/seller-todo-demo/design-notes.html
 
-> 私有仓库 + Pages 仍可通过链接被任何拿到 URL 的人访问（GitHub Pages 不做访问控制），敏感内容请勿使用公网托管。
+> 注意：本仓库为公开仓库，页面内容包含商家后台业务规则的示意描述，仅用于设计沟通，非线上实现依据。
 
 ## 目录结构
 
