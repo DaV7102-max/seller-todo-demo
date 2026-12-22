@@ -254,6 +254,7 @@
   .tc-split .dot{margin:0 6px;color:var(--line)}
   .tc-lead{margin-top:12px;font-size:12.5px;color:var(--ink-2);display:grid;gap:6px;line-height:1.45}
   .tc-lead b{font-weight:800;margin-right:2px;color:var(--ink)}
+  .tc-lead .hot{color:var(--risk);font-weight:800}
   .tc-note{margin-top:12px;background:#F7F8FA;border-radius:8px;padding:8px 10px;font-size:12px;color:var(--ink-2);line-height:1.5}
   .tc-note.basis{background:var(--wash);border:1px solid var(--wash2);color:var(--teal-ink)}
   .tc-note b{font-weight:700;color:inherit}
@@ -362,8 +363,9 @@
 <script>
 const TASKS=[
  {id:"ship",tab:"pre",kt:1,nav:"orders",lv:"订单待发货",name:"6 单待发货给买家",icon:"📦",unit:"单",count:6,earliest:"剩 2 小时 18 分",eh:2.3,spread:[1,3,2],later:"12月20日",quick:"立即发货",items:[{icon:"👟",n:"得物限定运动休闲鞋 39 码",t:"2 小时 18 分",hot:true},{icon:"🧢",n:"潮流刺绣棒球帽 均码",t:"3 小时 29 分",hot:true}],more:"还有 4 单待发货",nav2:"orders",thumbs:["👟","🧢","👜"],stackLabel:"6 件商品",noFoot:true,act:"批量发货",batch:true},
- {id:"deposit",tab:"pre",kt:1,nav:"pay",lv:"待缴纳保证金",name:"9 单保证金待缴，最近一笔 20 分钟后失效",icon:"⚖️",unit:"单",count:9,noDue:true,eh:0.33,
-   lead:['<b>6 单出价保证金</b>：逾期未缴将取消出价单，需重新出价',
+ {id:"deposit",tab:"pre",kt:1,nav:"pay",lv:"待缴纳保证金",name:"9 单保证金待缴",icon:"⚖️",unit:"单",count:9,noDue:true,eh:0.33,
+   lead:['<span class="hot">最近一笔 20 分钟后取消</span>',
+         '<b>6 单出价保证金</b>：逾期未缴将取消出价单，需重新出价',
          '<b>3 单入仓保证金</b>：逾期未缴将无法创建入仓单'],
    amount:"需缴纳总额 ¥6,200",act:"去缴纳"},
  {id:"restock",tab:"pre",kt:2,lv:"入仓单待发货",name:"4 单待发货入仓",icon:"📥",unit:"单",count:4,earliest:"剩 20 小时 15 分",eh:20.25,spread:[0,0,4],later:"12月18日",quick:"立即发货",items:[{icon:"📦",n:"篮球鞋造数 Wal1TgVL8U",t:"20 小时 15 分",hot:true},{icon:"👟",n:"篮球鞋造数 Pt752RqZqg",t:"23 小时 40 分",hot:true}],more:"还有 2 单待发货入仓",nav2:"orders",thumbs:["📦","👟","🧢"],stackLabel:"共 32 件商品",noFoot:true,act:"批量发货",batch:true},
