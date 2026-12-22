@@ -47,19 +47,18 @@ th{color:var(--ink-3);font-weight:600;background:#FAFBFC}
 
     <h3><span class="d" style="background:var(--k1)"></span>卡片三种形态</h3>
     <ul>
-      <li><b>单一动作型</b>（出价/入仓保证金、缴款单）：标题 + 一段说明 + 按钮。时间信息写进文案，不重复挂右上角倒计时。</li>
+      <li><b>单一动作型</b>（出价/入仓保证金、缴款单、违规单）：标题 + 一行关键信息 + 按钮。时间信息写进文案，不重复挂右上角倒计时。</li>
       <li><b>多单聚合型</b>（待发货给买家、待发货入仓、瑕疵品）：列出最紧的 1–2 单，每单可单独处理；其余收成一句「还有 N 单，查看全部」，不再放批量按钮。</li>
       <li><b>机会分组卡</b>（成交机会）：组头一句机会描述（数量加粗、金额青绿），下面 3 个商品行，每行独立金额与按钮。</li>
     </ul>
 
-    <h3><span class="d" style="background:var(--a,var(--k2))"></span>违规单：分流看板</h3>
-    <p>违规单不是一段说明文字，而是把「二选一」直接画出来：两列数字 + 处理方向，商家一眼知道自己有几单可以申诉、几单该整改。</p>
+    <h3><span class="d" style="background:var(--k2)"></span>违规单：只保留分流摘要</h3>
+    <p>违规单不需要逐单展示。卡片只有三样东西：<b>标题（总量）+ 一行分流摘要 + 去处理按钮</b>。</p>
     <table>
-      <tr><th style="width:70px">分流</th><th>含义</th><th style="width:110px">后续</th></tr>
-      <tr><td><span class="pill a">1 单可申诉</span></td><td>不认可平台判罚，提交证据申诉</td><td>申诉窗口有时限</td></tr>
-      <tr><td><span class="pill t">3 单可整改</span></td><td>认可判罚，按要求整改</td><td>通过后处罚撤销</td></tr>
+      <tr><th style="width:110px">摘要</th><th>说明</th></tr>
+      <tr><td><b style="color:var(--k2)">1 单</b>可申诉 · <b style="color:var(--teal-ink)">3 单</b>可整改</td><td>数字分别用琥珀与青绿着色，一眼看出 4 单的构成；申诉与整改的差别留到列表页再展开</td></tr>
     </table>
-    <div class="box">整改与申诉二选一，同一单不可同时提交；入口统一为「去处理」，进入违规单列表后再逐条选择方向。</div>
+    <div class="box">曾经试过两列看板（大数字 + 色条）和违规明细行（订单号、扣分罚金、申诉倒计时），都因为信息过载且暗示了并不存在的紧迫度而废弃。违规单没有逐单处理的诉求，首页只需要回答"有几单、分两类"。</div>
 
     <h3><span class="d"></span>视觉与文案规范</h3>
     <ul>
@@ -73,7 +72,7 @@ th{color:var(--ink-3);font-weight:600;background:#FAFBFC}
     <h3><span class="d" style="background:var(--ink-3)"></span>待确认</h3>
     <ul>
       <li>机会分组卡在「重要待办」里是否也完整展示 3 行商品，还是只留组头。</li>
-      <li>违规单是否需要独立二级页（当前「去处理」为占位）。</li>
+      <li>违规单二级页（申诉 / 整改的选择与举证）尚未实现，当前「去处理」为占位。</li>
       <li>缴款单与保证金类是否需要合并成一个「资金」分组，进一步压缩卡片数。</li>
     </ul>
   </div>
