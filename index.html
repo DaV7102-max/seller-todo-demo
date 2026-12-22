@@ -251,6 +251,13 @@
   .tc-split span.r{color:var(--risk);font-weight:700}
   .tc-split .dot{margin:0 6px;color:var(--line)}
   .tc-note{margin-top:12px;background:#F7F8FA;border-radius:8px;padding:8px 10px;font-size:12px;color:var(--ink-2);line-height:1.5}
+  .tv-split{margin-top:13px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tv{background:#F7F8FA;border-radius:10px;padding:11px 12px 12px}
+  .tvn{font-size:22px;font-weight:800;line-height:1;letter-spacing:-.5px}
+  .tvu{font-size:11.5px;font-weight:600;color:var(--ink-3);margin-left:3px}
+  .tvl{margin-top:7px;font-size:13.5px;font-weight:700;color:var(--ink)}
+  .tvs{margin-top:3px;font-size:11.5px;color:var(--ink-3)}
+  .tv-rule{margin-top:9px;font-size:11.5px;color:var(--ink-3);text-align:center}
   .tc-note.basis{background:var(--wash);border:1px solid var(--wash2);color:var(--teal-ink)}
   .tc-note b{font-weight:700;color:inherit}
   .tc-note b.hot{color:var(--risk);font-weight:800}
@@ -365,7 +372,7 @@ const TASKS=[
  {id:"restock",tab:"pre",kt:2,lv:"入仓单待发货",name:"4 单待发货入仓",icon:"📥",unit:"单",count:4,earliest:"剩 20 小时 15 分",eh:20.25,spread:[0,0,4],later:"12月18日",quick:"立即发货",items:[{icon:"📦",n:"篮球鞋造数 Wal1TgVL8U",t:"20 小时 15 分",hot:true},{icon:"👟",n:"篮球鞋造数 Pt752RqZqg",t:"23 小时 40 分",hot:true}],more:"还有 2 单待发货入仓",nav2:"orders",thumbs:["📦","👟","🧢"],stackLabel:"共 32 件商品",noFoot:true,act:"批量发货",batch:true},
  {id:"pay",tab:"post",lv:"缴款单",name:"4 单缴款单待缴纳",icon:"💳",unit:"笔",count:4,noDue:true,note:"您有 4 笔平台服务费缴款单待缴纳，最近 1 笔将在 3 天后到期，逾期未缴将从货款余额中扣除，请尽快缴纳",amount:"需缴纳总额 ¥4,180",act:"去缴纳",batch:true},
 {id:"viol",tab:"pre",kt:1,lv:"违规单待处理",name:"4 单违规单待处理",icon:"⚠️",unit:"单",count:4,noDue:true,
-   note:"您有 4 单违规单可处理，其中 <b>1 单可申诉</b>，<b>3 单可整改</b>。认可判罚可去整改，通过后处罚撤销；不认可判罚可去申诉。整改与申诉二选一",act:"去处理"},
+   split:[{n:1,l:"可申诉",s:"不认可判罚",c:"var(--k2)"},{n:3,l:"可整改",s:"通过后撤销处罚",c:"var(--teal-d)"}],rule:"整改与申诉二选一",act:"去处理"},
  {id:"price",tab:"opp",kt:3,gain:"出价优化",lv:"调价",name:"7 个 SKU 建议调价",icon:"🏷️",unit:"个 SKU",count:7,kind:"opp",urgentLabel:"价差最高 ¥12",spread:null,thumbs:["👟","🎧","👜"],stackLabel:"3 个 SKU 曝光下滑",note:"同 SKU 近 7 天成交均价 <b>¥149</b>，你的出价高于参考 <b>¥5</b>，曝光下降 38%",act:"去调价",batch:true},
  {id:"replen",tab:"opp",kt:3,lv:"补货",name:"4 个 SKU 待补货",icon:"📦",unit:"个 SKU",count:4,kind:"opp",gain:"补货机会",urgentLabel:"2 个已售罄",spread:null,thumbs:["👟","🧢","🧴"],stackLabel:"7天销量 3,240",note:"售罄商品在售链接即将失效，近 7 天销量 <b>3,240</b>",act:"去补货",batch:true},
  {id:"offer",tab:"opp",kt:3,lv:"响应还价",name:"5 单还价待响应",icon:"🤝",unit:"单",count:5,kind:"opp",urgentLabel:"剩 17 小时 40 分",gain:"限时机会",quick:"快速响应",items:[{icon:"👟",n:"得物限定运动休闲鞋 39 码",t:"2 小时 40 分",hot:true},{icon:"👜",n:"单肩斜挎包 中号",t:"5 小时 15 分",hot:true}],rest:["2 单明天到期"],eh:17.7,spread:null,thumbs:["👟","👜","🧢"],stackLabel:"还价总额 ¥4,120",note:"其中 1 位买家近 30 天成交 <b>4</b> 单，超时还价将失效，还价总额 <b>¥4,120</b>",act:"立即变现",batch:true},
@@ -426,7 +433,8 @@ function taskCard(t,inKey){
       ${(show||t.lines||t.noDue)?"":`<div class="tc-due ${t.eh&&t.eh<=24?"hot":""}">${t.earliest||t.urgentLabel||""}</div>`}
     </div>
     ${split}
-    ${t.note?`<div class="tc-note ${t.kind==="opp"?"basis":""}">${t.kind==="opp"?"<b>依据 </b>":""}${t.note}</div>`:""}
+    ${t.split?`<div class="tv-split">${t.split.map(s=>`<div class="tv" style="border-top:3px solid ${s.c}"><div class="tvn">${s.n}<span class="tvu">单</span></div><div class="tvl">${s.l}</div><div class="tvs">${s.s}</div></div>`).join("")}</div>${t.rule?`<div class="tv-rule">${t.rule}</div>`:""}`
+      : (t.note?`<div class="tc-note ${t.kind==="opp"?"basis":""}">${t.kind==="opp"?"<b>依据 </b>":""}${t.note}</div>`:"")}
     ${t.noFoot?"":`<div class="tc-foot"><span class="tc-acts">${amt}<button class="btn pri">${t.act}</button></span></div>`}
   </div>`;
 }
