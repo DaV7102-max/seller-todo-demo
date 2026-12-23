@@ -166,6 +166,11 @@
   .df-h .no{margin-left:auto;font-size:12px;color:var(--ink-3)}
   .df-link{margin-top:12px;background:#F7F8FA;border-radius:8px;padding:10px 12px;font-size:12.5px;color:var(--ink-2);display:flex;align-items:center}
   .df-link::after{content:"›";margin-left:auto;color:var(--ink-3);font-size:15px}
+  .df-dots{font-size:17px;font-weight:800;color:var(--ink-3);letter-spacing:2px}
+  .df-sell{margin-left:auto}
+  #defectList .pay{border-bottom:10px solid var(--bg)}
+  #defectList .pay:last-child{border-bottom:0}
+  #defectList .pay-b .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .p2-scroll::-webkit-scrollbar{display:none}
   .p2-nav{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
   .p2-nav .title{font-size:18px;font-weight:700}
@@ -384,7 +389,7 @@
       <div class="p2-nav"><div class="iconbtn" data-back="1">‹</div><div class="title">瑕疵品处理</div><div class="iconbtn" style="font-size:17px;visibility:hidden">⌕</div></div>
       <div class="p2-scroll">
         <div class="tri"><span class="on">商品库存</span><span>退回单</span></div>
-        <div class="hintbar"><b>11 单待处理</b>，最早剩 21 小时 50 分<span class="backtip" style="margin-left:auto">可批量出价 / 批量取回</span></div>
+        <div class="rulebox">以下商品质检有瑕疵（<b>质量等级说明</b>），您可以选择出价至 95 分（得物同步曝光）或取回（35天内无仓租）<br>预估总仓储费 0 元</div>
         <div id="defectList"></div>
       </div>
       <div class="p2-bar"><button><em>↩</em>批量取回</button><button><em>🏷</em>批量出价</button></div>
@@ -417,9 +422,8 @@ const TASKS=[
  {id:"subsidy",tab:"opp",gain:"活动流量",lv:"得物直补",name:"2 个活动待报名得物直补",icon:"🎯",unit:"个活动",count:2,kind:"opp",urgentLabel:"报名截止剩 2 天",spread:null,thumbs:["⛺","🧣"],stackLabel:"剩余名额 240",note:"同分类上期活动报名商品 <b>1,860</b> 个，本次剩余名额 <b>240</b>，报名截止剩 2 天",act:"去报名",batch:true}
 ];
 const DEFECTS=[
- {no:"P26103943860546",t:"da Nike 男女同款 爆款商务英伦国风德训鞋",sku:"nike-a3S0VfW",spec:"42 数量×1",icon:"👟",grade:"95 分",due:"剩 21 小时 50 分",cls:"hot",def:"鞋盒挤压"},
- {no:"P26104041680248",t:"da Nike 男女同款 爆款商务英伦国风德训鞋",sku:"nike-a3S0VfW",spec:"40 数量×1",icon:"👟",grade:"90 分",due:"剩 21 小时 50 分",cls:"hot",def:"轻微色差"},
- {no:"P26104041680312",t:"单肩斜挎包 中号",sku:"BAG-SL-011",spec:"棕色 数量×1",icon:"👜",grade:"95 分",due:"12月22日前超时",cls:"",def:"线头外露"}
+ {no:"P26103943860546",t:"da Nike 男女同款 爆款商务英伦国风德训鞋",sku:"nike-a3S0VfW",spec:"42 数量×1",icon:"👟"},
+ {no:"P26104041680248",t:"da Nike 男女同款 爆款商务英伦国风德训鞋",sku:"nike-a3S0VfW",spec:"40 数量×1",icon:"👟"}
 ];
 const ARREARS=[
  {po:"PA07167738956429",no:"63271665446945127644218",rs:"售假罚款",tm:"2026-12-18 21:15:33",amt:"1,580",sub:"原 1,620，已缴纳 40"},
@@ -533,8 +537,8 @@ function renderDefects(){
        <div class="thumb">${d.icon}</div>
        <div class="info"><div class="t">${d.t}</div><div class="s">${d.spec}</div><div class="s">${d.sku}</div></div>
      </div>
-     <div class="df-link">商品质检瑕疵 · ${d.def}</div>
-     <div class="pay-f"><span class="odue ${d.cls}">${d.due}</span><button class="btn">转至分销售卖</button><button class="btn pri" style="margin-left:8px">继续出售</button></div>
+     <div class="df-link">商品质检瑕疵</div>
+     <div class="pay-f"><span class="df-dots">···</span><button class="btn pri df-sell">继续出售</button></div>
    </div>`).join("");
 }
 
