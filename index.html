@@ -214,6 +214,43 @@
   .hintbar b{font-weight:800}
   .backtip{font-size:11.5px;color:var(--ink-3)}
 
+  /* ===== 详情页（订单详情 / 入仓详情）===== */
+  .dv-hero{background:#2A2E39;color:#fff;padding:24px 16px 28px}
+  .dv-h1{font-size:22px;font-weight:800}
+  .dv-h2{font-size:13.5px;color:rgba(255,255,255,.72);margin-top:12px;line-height:1.55}
+  .dv-sec{background:#fff;padding:18px 16px;border-bottom:10px solid var(--bg)}
+  .dv-row{display:flex;align-items:center;gap:10px}
+  .dv-ico{font-size:19px}
+  .dv-t{font-size:16.5px;font-weight:800}
+  .dv-r{margin-left:auto;font-size:15.5px;font-weight:700}
+  .dv-chev{margin-left:auto;color:var(--ink-3);font-size:18px}
+  .dv-gray{margin-top:12px;font-size:14.5px;color:var(--ink-3);line-height:1.55}
+  .dv-div{height:1px;background:var(--line);margin-top:18px}
+  .dv-warn{margin-top:12px;font-size:13.5px;color:var(--risk);line-height:1.5}
+  .dv-addr{margin-top:14px;background:#F7F8FA;border-radius:10px;padding:14px;display:flex;align-items:center;gap:12px}
+  .dv-addr .a{flex:1;min-width:0;font-size:14.5px;font-weight:600;line-height:1.6}
+  .dv-addr .a .g{display:block;font-weight:400;color:var(--ink-3);font-size:13px;margin-top:8px}
+  .dv-copy{flex:0 0 auto;border:1px solid #E2E5E9;background:#fff;border-radius:6px;font-size:12.5px;color:var(--ink-2);padding:5px 11px;cursor:pointer}
+  .dv-edit{margin-left:auto;border:1px solid #E2E5E9;background:#fff;border-radius:8px;font-size:14px;font-weight:700;color:var(--ink-2);padding:7px 18px;cursor:pointer}
+  .dv-two{display:flex;margin-top:16px;font-size:16px;font-weight:800}
+  .dv-two .r{margin-left:auto}
+  .dv-prod{display:flex;gap:12px;background:#fff;padding:18px 16px}
+  .dv-prod .thumb{width:104px;height:104px;border-radius:10px;flex:0 0 104px;background:#FBF3C8;border:0;display:grid;place-items:center;font-size:46px}
+  .dv-prod .pi{flex:1;min-width:0}
+  .dv-prod .pt{font-size:15.5px;font-weight:600;line-height:1.45}
+  .dv-prod .ps{font-size:14.5px;font-weight:700;margin-top:8px}
+  .dv-prod .pg{font-size:13.5px;color:var(--ink-3);margin-top:7px}
+  .dv-prod .pp{flex:0 0 auto;font-size:17px;font-weight:800}
+  .dv-tag{display:inline-block;margin-top:8px;font-size:11.5px;color:var(--ink-3);border:1px solid #E2E5E9;border-radius:4px;padding:2px 7px}
+  .dv-inc{display:flex;align-items:center;background:#fff;padding:16px;border-top:1px solid var(--line)}
+  .dv-inc .l{font-size:14.5px;color:var(--ink-2)}
+  .dv-inc .v{margin-left:auto;font-size:20px;font-weight:800}
+  .dv-inc .c{color:var(--ink-3);font-size:18px;margin-left:8px}
+  .dv-bar{display:flex;align-items:center;gap:12px;background:#fff;border-top:1px solid var(--line);padding:14px 14px calc(14px + 8px)}
+  .dv-bar .btn{padding:11px 16px;font-size:15px;font-weight:700;border:1px solid #D9DDE1}
+  .dv-pick{position:relative;margin-left:auto}
+  .dv-pick .tip{position:absolute;top:-15px;right:-4px;background:#2A2E39;color:#fff;font-size:10.5px;font-weight:600;border-radius:4px 4px 0 0;padding:3px 8px;white-space:nowrap}
+
   .tail{height:20px}
 
   /* 右侧说明 */  table{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px}
@@ -393,19 +430,77 @@
       </div>
       <div class="p2-bar"><button><em>↩</em>批量取回</button><button><em>🏷</em>批量出价</button></div>
     </div>
+    <div class="ovl" data-view="odetail">
+      <div class="statusbar"><div>14:10</div><div class="mid"><span class="logo-dot">得</span>得物App</div>
+        <div class="right"><svg width="17" height="11" viewBox="0 0 17 11" fill="#0E0F13"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><span class="bat">54</span></div></div>
+      <div class="p2-nav"><div class="iconbtn" data-back="1">‹</div><div class="title">订单详情</div><div class="iconbtn" style="font-size:16px">🎧</div></div>
+      <div class="p2-scroll">
+        <div class="dv-hero"><div class="dv-h1">待发货</div><div class="dv-h2">恭喜，产生了一笔新订单，记得尽快发货哦。超时未发货，保证金将赔付给买家。</div></div>
+        <div class="dv-sec" style="border-bottom:0">
+          <div class="dv-row"><span class="dv-ico">📍</span><span class="dv-t">收货人: 得物App白冰冰</span><span class="dv-r">021-80392283</span></div>
+          <div class="dv-gray">【上海05仓】上海上海市嘉定区马陆镇龙盘路888号</div>
+          <div class="dv-div"></div>
+          <div class="dv-row" style="margin-top:16px"><span class="dv-t">发货注意事项1</span><span class="dv-chev">›</span></div>
+          <div class="dv-warn">请务必使用顺丰/京东/德邦寄付，妥善加固包装后发货 fw测试</div>
+        </div>
+        <div class="dv-sec">
+          <div class="dv-row"><span class="dv-ico">📦</span><span class="dv-t">商品回寄地址</span><span class="dv-chev">›</span></div>
+          <div class="dv-two"><span>帅气的Tester</span><span class="r">186****3345</span></div>
+          <div class="dv-gray">上海上海市杨浦区大桥街道大桥街道互联宝地得物appC2栋4A</div>
+        </div>
+        <div class="dv-prod">
+          <div class="thumb">👕</div>
+          <div class="pi"><div class="pt">现货 testMEINUO555-看风控审核1</div><div class="ps">testMEINUO555</div><div class="pg">这个要等风控 数量x1</div></div>
+          <div class="pp">¥389</div>
+        </div>
+        <div class="dv-inc"><span class="l">预计收入</span><span class="v">¥335.34</span><span class="c">›</span></div>
+      </div>
+      <div class="dv-bar"><button class="btn">无法发货报备</button><button class="btn">自主发货</button>
+        <span class="dv-pick"><span class="tip">低至14.7元·免费价保</span><button class="btn pri">上门取件</button></span></div>
+    </div>
+    <div class="ovl" data-view="inbound">
+      <div class="statusbar"><div>22:13</div><div class="mid"><span class="logo-dot">得</span>得物App</div>
+        <div class="right"><svg width="17" height="11" viewBox="0 0 17 11" fill="#0E0F13"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><span class="bat">66</span></div></div>
+      <div class="p2-nav"><div class="iconbtn" data-back="1">‹</div><div class="title">入仓详情</div><div class="iconbtn" style="font-size:16px">🎧</div></div>
+      <div class="p2-scroll">
+        <div class="dv-hero"><div class="dv-h1">卖家已寄出</div><div class="dv-h2">商品在仓库收货并查验鉴别通过后将寄存在仓</div></div>
+        <div class="dv-sec" style="border-bottom:0">
+          <div class="dv-row"><span class="dv-ico">🚚</span><span class="dv-t">已发货</span><span class="dv-chev" style="font-size:14px;font-weight:600">查看物流 ›</span></div>
+          <div class="dv-gray" style="margin-left:29px">2023-01-12 11:31:04</div>
+        </div>
+        <div class="dv-sec">
+          <div class="dv-row"><span class="dv-ico">📍</span><span class="dv-t">平台收货地址</span></div>
+          <div class="dv-addr"><div class="a">上海上海市嘉定区得物App退货中心<br>021-80392283 上海 上海市 嘉定区<span class="g">白冰冰 021-80392283</span></div><button class="dv-copy">复制</button></div>
+        </div>
+        <div class="dv-sec">
+          <div class="dv-row"><span class="dv-ico">📦</span><span class="dv-t">回寄地址</span><button class="dv-edit">修改</button></div>
+          <div class="dv-two"><span>1234000</span><span class="r">123****8910</span></div>
+          <div class="dv-gray">上海市上海市杨浦区定海路街道定海路街道隆昌路628号宝龙旭辉广场环创中心-A栋</div>
+        </div>
+        <div class="dv-sec" style="border-bottom:0">
+          <div class="dv-prod" style="padding:0">
+            <div class="thumb">👕</div>
+            <div class="pi"><div class="pt">testMEINUO555-看风控审核1</div><div class="ps">这个要等风控 数量×1</div><div class="pg">货号：testMEINUO555</div>
+              <div><span class="dv-tag">预付款</span></div>
+              <div class="pg" style="color:var(--ink);font-size:14px">预计可得预付款 <b style="font-size:15px">¥85</b>/件</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="dv-bar" style="justify-content:flex-end"><button class="btn">修改运单号</button><button class="btn">取消申请</button></div>
+    </div>
   </div>
 
   </div>
 
 <script>
 const TASKS=[
- {id:"ship",tab:"pre",kt:1,nav:"orders",lv:"订单待发货",name:"6 单待发货给买家",icon:"📦",unit:"单",count:6,earliest:"剩 2 小时 18 分",eh:2.3,spread:[1,3,2],later:"12月20日",quick:"立即发货",items:[{icon:"👟",n:"得物限定运动休闲鞋 39 码",t:"2 小时 18 分",hot:true},{icon:"🧢",n:"潮流刺绣棒球帽 均码",t:"3 小时 29 分",hot:true}],more:"还有 4 单待发货",nav2:"orders",thumbs:["👟","🧢","👜"],stackLabel:"6 件商品",noFoot:true,act:"批量发货",batch:true},
+ {id:"ship",tab:"pre",kt:1,nav:"odetail",lv:"订单待发货",name:"6 单待发货给买家",icon:"📦",unit:"单",count:6,earliest:"剩 2 小时 18 分",eh:2.3,spread:[1,3,2],later:"12月20日",quick:"立即发货",items:[{icon:"👟",n:"得物限定运动休闲鞋 39 码",t:"2 小时 18 分",hot:true},{icon:"🧢",n:"潮流刺绣棒球帽 均码",t:"3 小时 29 分",hot:true}],more:"还有 4 单待发货",nav2:"orders",thumbs:["👟","🧢","👜"],stackLabel:"6 件商品",noFoot:true,act:"批量发货",batch:true},
  {id:"deposit",tab:"pre",kt:1,nav:"pay",lv:"待缴纳保证金",name:"9 单待缴纳保证金",icon:"⚖️",unit:"单",count:9,noDue:true,eh:0.33,
    sub:"最近一笔 20 分钟后取消",subHot:true,
    lead:['<b>6 单出价保证金</b>：逾期未缴将取消出价单，需重新出价',
          '<b>3 单入仓保证金</b>：逾期未缴将无法入仓寄售'],
    amount:"需缴纳总额 ¥6,200",act:"去缴纳"},
- {id:"restock",tab:"pre",kt:2,nav:"orders",lv:"入仓单待发货",name:"4 单待发货入仓",icon:"📥",unit:"单",count:4,earliest:"剩 20 小时 15 分",eh:20.25,spread:[0,0,4],later:"12月18日",quick:"立即发货",items:[{icon:"📦",n:"篮球鞋造数 Wal1TgVL8U",t:"20 小时 15 分",hot:true},{icon:"👟",n:"篮球鞋造数 Pt752RqZqg",t:"23 小时 40 分",hot:true}],more:"还有 2 单待发货入仓",nav2:"orders",thumbs:["📦","👟","🧢"],stackLabel:"共 32 件商品",noFoot:true,act:"批量发货",batch:true},
+ {id:"restock",tab:"pre",kt:2,nav:"inbound",lv:"入仓单待发货",name:"4 单待发货入仓",icon:"📥",unit:"单",count:4,earliest:"剩 20 小时 15 分",eh:20.25,spread:[0,0,4],later:"12月18日",quick:"立即发货",items:[{icon:"📦",n:"篮球鞋造数 Wal1TgVL8U",t:"20 小时 15 分",hot:true},{icon:"👟",n:"篮球鞋造数 Pt752RqZqg",t:"23 小时 40 分",hot:true}],more:"还有 2 单待发货入仓",nav2:"orders",thumbs:["📦","👟","🧢"],stackLabel:"共 32 件商品",noFoot:true,act:"批量发货",batch:true},
  {id:"defect",tab:"pre",kt:2,lv:"待处理瑕疵商品",name:"11 件瑕疵品待处理",sub:"可转至其他渠道售卖",icon:"🔍",unit:"件",count:11,
    earliest:"剩 21 小时 50 分",eh:21.8,quick:"立即处理",
    items:[{icon:"👟",n:"篮球鞋造数 Pt752RqZqg",t:"21 小时 50 分",sfx:"后退回",hot:true},
@@ -463,7 +558,7 @@ function taskCard(t,inKey){
   const show=t.count>1&&(nz>1||onlyLate);
   const label=i=>i===2?`${t.later}前超时`:i===0?"今天超时":"明天超时";
     const ql=t.quick?`<span class="tc-quick">${t.quick}</span>`:"";
-  const rest=t.more?`<div class="tc-more"><span class="tm-txt">${t.more}</span><span class="tm-all" ${t.nav?`data-nav="${t.nav}"`:""}>查看全部</span></div>`:"";
+  const rest=t.more?`<div class="tc-more"><span class="tm-txt">${t.more}</span><span class="tm-all" ${t.nav2||t.nav?`data-nav="${t.nav2||t.nav}"`:""}>查看全部</span></div>`:"";
   const is24=s=>{const m=String(s).match(/(\d+)\s*小时(?:\s*(\d+)\s*分)?/);if(m)return +m[1]+(+ (m[2]||0)/60)<=24;const d=String(s).match(/(\d+)\s*天/);return d?+d[1]*24<=24:false};
   const rows=(t.items||[]).map(o=>`<div class="tc-prod"><span class="pi">${o.icon}</span><div class="pm"><div class="pn">${o.n}</div>${o.s?`<div class="ps">${o.s}</div>`:""}${o.t?`<div class="pt ${(o.hot||is24(o.t))?"hot":""}">${o.t}${o.sfx===undefined?"后超时":o.sfx}</div>`:""}</div>${o.noBtn?"":`<button class="pbtn" ${t.nav?`data-nav="${t.nav}"`:""}>${o.btn||t.quick||"立即处理"}</button>`}</div>`).join("");
   const lines=t.lines?t.lines.map(l=>`<div class="tc-sline ${(l.hot||is24(l.txt))?"hot":""}"><span class="tx"><span class="cnt">${l.n} ${t.unit}</span><b>${l.txt}</b></span>${l.hot?ql:""}</div>`).join("")
