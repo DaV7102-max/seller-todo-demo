@@ -232,7 +232,7 @@
   .tc-prods{margin-top:8px}
   .tc-more{display:flex;align-items:center;padding:13px 0 2px;font-size:13px;color:var(--ink-2)}
   .tc-more .tm-txt{flex:1;min-width:0}
-  .tc-more .tm-all{flex:0 0 auto;color:var(--teal-ink);font-weight:700;font-size:13px;text-align:right}
+  .tc-more .tm-all{flex:0 0 auto;color:var(--teal-ink);font-weight:700;font-size:13px;text-align:right;cursor:pointer}
   .tc-prod{display:flex;align-items:center;gap:12px;padding:9px 0}
   .tc-prod + .tc-prod{margin-top:0}
   .tc-prod .pm{flex:1;min-width:0}
@@ -475,7 +475,7 @@ function taskCard(t,inKey){
     <div class="tc-row">
       <div class="tc-ico">${t.icon}</div>
       <div class="tc-name">${t.name||t.lv}${t.sub?`<div class="tc-sub2">${t.sub}</div>`:""}</div>
-      ${(show||t.lines||t.noDue)?"":`<div class="tc-due ${t.eh&&t.eh<=24?"hot":""}">${t.earliest||t.urgentLabel||""}</div>`}
+      ${(show||t.lines||t.items||t.noDue)?"":`<div class="tc-due ${t.eh&&t.eh<=24?"hot":""}">${t.earliest||t.urgentLabel||""}</div>`}
     </div>
     ${t.lead?`<div class="tc-lead">${(Array.isArray(t.lead)?t.lead:[t.lead]).map(l=>`<div>${l}</div>`).join("")}</div>`:""}
     ${split}
