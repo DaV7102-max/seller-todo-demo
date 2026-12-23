@@ -457,7 +457,7 @@ function taskCard(t,inKey){
     const ql=t.quick?`<span class="tc-quick">${t.quick}</span>`:"";
   const rest=t.more?`<div class="tc-more"><span class="tm-txt">${t.more}</span><span class="tm-all">查看全部</span></div>`:"";
   const is24=s=>{const m=String(s).match(/(\d+)\s*小时(?:\s*(\d+)\s*分)?/);if(m)return +m[1]+(+ (m[2]||0)/60)<=24;const d=String(s).match(/(\d+)\s*天/);return d?+d[1]*24<=24:false};
-  const rows=(t.items||[]).map(o=>`<div class="tc-prod"><span class="pi">${o.icon}</span><div class="pm"><div class="pn">${o.n}</div>${o.s?`<div class="ps">${o.s}</div>`:""}${o.t?`<div class="pt ${(o.hot||is24(o.t))?"hot":""}">${o.t}${o.sfx||"后超时"}</div>`:""}</div>${o.noBtn?"":`<button class="pbtn">${o.btn||t.quick||"立即处理"}</button>`}</div>`).join("");
+  const rows=(t.items||[]).map(o=>`<div class="tc-prod"><span class="pi">${o.icon}</span><div class="pm"><div class="pn">${o.n}</div>${o.s?`<div class="ps">${o.s}</div>`:""}${o.t?`<div class="pt ${(o.hot||is24(o.t))?"hot":""}">${o.t}${o.sfx===undefined?"后超时":o.sfx}</div>`:""}</div>${o.noBtn?"":`<button class="pbtn">${o.btn||t.quick||"立即处理"}</button>`}</div>`).join("");
   const lines=t.lines?t.lines.map(l=>`<div class="tc-sline ${(l.hot||is24(l.txt))?"hot":""}"><span class="tx"><span class="cnt">${l.n} ${t.unit}</span><b>${l.txt}</b></span>${l.hot?ql:""}</div>`).join("")
     :[0,1,2].filter(i=>sp[i]>0).map(i=>{const hot=sp[0]>0&&i===0;return `<div class="tc-sline ${hot?"hot":""}"><span class="tx"><span class="cnt">${sp[i]} ${t.unit}</span><b>${label(i)}</b></span>${hot?ql:""}</div>`}).join("");
   const split=t.items?`<div class="tc-prods">${rows}${rest}</div>`:((show||t.lines)?`<div class="tc-split"><div class="tc-slines">${lines}</div></div>`:"");
