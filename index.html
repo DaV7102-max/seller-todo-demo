@@ -252,6 +252,28 @@
   .tc-quick::after{content:" ›";font-weight:800}
   .tc-split span.r{color:var(--risk);font-weight:700}
   .tc-split .dot{margin:0 6px;color:var(--line)}
+  .ar-tabs{display:flex;background:#fff;border-bottom:1px solid var(--line)}
+  .ar-tabs span{flex:1;text-align:center;padding:14px 0 12px;font-size:15px;color:var(--ink-3);font-weight:600;cursor:pointer;position:relative}
+  .ar-tabs span.on{color:var(--ink);font-weight:800}
+  .ar-tabs span.on::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:28px;height:3px;border-radius:2px;background:var(--ink)}
+  .ar{background:#fff;padding:14px 16px 12px;margin-bottom:10px}
+  .ar-r{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:6px 0}
+  .ar-r span{color:var(--ink-3);flex:0 0 auto}
+  .ar-r b{margin-left:auto;font-weight:600;color:var(--ink);text-align:right}
+  .ar-r .cp{font-style:normal;color:#C6CCD2;margin-left:6px}
+  .ar-r .inf{font-style:normal;color:#C6CCD2;margin-left:5px}
+  .ar-f{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .radio{width:20px;height:20px;border-radius:50%;border:1.5px solid #D3D8DD;flex:0 0 20px}
+  .ar-amt{font-size:19px;font-weight:800;letter-spacing:-.3px}
+  .ar-sub{font-size:11.5px;color:var(--ink-3);margin-top:3px}
+  .ar-bar{display:flex;align-items:center;gap:14px;background:#fff;border-top:1px solid var(--line);padding:12px 16px 22px}
+  .ar-all{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+  .ar-all i{width:20px;height:20px;border-radius:50%;border:1.5px solid #D3D8DD;display:block}
+  .ar-sum{margin-left:auto;text-align:right;line-height:1.25}
+  .ar-sum .s1{font-size:12.5px;color:var(--ink-2)}
+  .ar-sum .s1 b{font-size:18px;font-weight:800;color:var(--ink);margin-left:2px}
+  .ar-sum .s2{font-size:11.5px;color:var(--ink-3)}
+  .ar-go{background:var(--dw);color:#fff;border:0;border-radius:9px;padding:11px 20px;font-size:14.5px;font-weight:800;cursor:pointer;margin-left:14px}
   .tc-lead{margin-top:12px;font-size:12.5px;color:var(--ink-2);display:grid;gap:6px;line-height:1.45}
   .tc-lead b{font-weight:800;margin-right:2px;color:var(--ink)}
   .tc-lead .hot{color:var(--risk);font-weight:800}
@@ -342,6 +364,18 @@
       </div>
       <div class="p2-bar"><button><em>▣</em>批量处理</button><button class="soft">一键操作更轻松<span class="ar">›</span></button></div>
     </div>
+    <div class="ovl" data-view="arrears">
+      <div class="statusbar"><div>11:37</div><div class="mid"><span class="logo-dot">得</span>得物App</div>
+        <div class="right"><svg width="17" height="11" viewBox="0 0 17 11" fill="#0E0F13"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><span class="bat">92</span></div></div>
+      <div class="p2-nav"><div class="iconbtn" data-back="1">‹</div><div class="title">欠款明细</div><div class="iconbtn" style="visibility:hidden">⌕</div></div>
+      <div class="ar-tabs"><span class="on">待缴款</span><span>已缴款</span></div>
+      <div class="p2-scroll"><div id="arList"></div></div>
+      <div class="ar-bar">
+        <span class="ar-all"><i></i>全选</span>
+        <div class="ar-sum"><div class="s1">合计：<b>¥4,180</b></div><div class="s2">明细 ⌃</div></div>
+        <button class="ar-go">立即缴款</button>
+      </div>
+    </div>
     <div class="ovl" data-view="defect">
       <div class="statusbar"><div>15:25</div><div class="mid"><span class="logo-dot">得</span>得物App</div>
         <div class="right"><svg width="17" height="11" viewBox="0 0 17 11" fill="#0E0F13"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><span class="bat">94</span></div></div>
@@ -369,7 +403,7 @@ const TASKS=[
          '<b>3 单入仓保证金</b>：逾期未缴将无法创建入仓单'],
    amount:"需缴纳总额 ¥6,200",act:"去缴纳"},
  {id:"restock",tab:"pre",kt:2,lv:"入仓单待发货",name:"4 单待发货入仓",icon:"📥",unit:"单",count:4,earliest:"剩 20 小时 15 分",eh:20.25,spread:[0,0,4],later:"12月18日",quick:"立即发货",items:[{icon:"📦",n:"篮球鞋造数 Wal1TgVL8U",t:"20 小时 15 分",hot:true},{icon:"👟",n:"篮球鞋造数 Pt752RqZqg",t:"23 小时 40 分",hot:true}],more:"还有 2 单待发货入仓",nav2:"orders",thumbs:["📦","👟","🧢"],stackLabel:"共 32 件商品",noFoot:true,act:"批量发货",batch:true},
- {id:"pay",tab:"post",lv:"缴款单",name:"4 单缴款单待缴纳",icon:"💳",unit:"笔",count:4,noDue:true,note:"您有 4 笔平台服务费缴款单待缴纳，最近 1 笔将在 3 天后到期，逾期未缴将从货款余额中扣除，请尽快缴纳",amount:"需缴纳总额 ¥4,180",act:"去缴纳",batch:true},
+ {id:"pay",tab:"post",nav:"arrears",lv:"缴款单",name:"4 单缴款单待缴纳",icon:"💳",unit:"笔",count:4,noDue:true,note:"您有 4 笔平台服务费缴款单待缴纳，最近 1 笔将在 3 天后到期，逾期未缴将从货款余额中扣除，请尽快缴纳",amount:"需缴纳总额 ¥4,180",act:"去缴纳",batch:true},
 {id:"viol",tab:"pre",kt:1,lv:"违规单待处理",name:"4 单违规单待处理",icon:"⚠️",unit:"单",count:4,noDue:true,
    lead:['<b class="td">3 单可整改</b>：整改通过后，处罚将自动撤销',
         '<b class="k2">1 单可申诉</b>：若不认可判罚，请前往申诉'],act:"去处理"},
@@ -382,6 +416,12 @@ const DEFECTS=[
  {no:"P26103943860546",t:"da Nike 男女同款 爆款商务英伦国风德训鞋",sku:"nike-a3S0VfW",spec:"42 数量×1",icon:"👟",grade:"95 分",due:"剩 21 小时 50 分",cls:"hot",def:"鞋盒挤压"},
  {no:"P26104041680248",t:"da Nike 男女同款 爆款商务英伦国风德训鞋",sku:"nike-a3S0VfW",spec:"40 数量×1",icon:"👟",grade:"90 分",due:"剩 21 小时 50 分",cls:"hot",def:"轻微色差"},
  {no:"P26104041680312",t:"单肩斜挎包 中号",sku:"BAG-SL-011",spec:"棕色 数量×1",icon:"👜",grade:"95 分",due:"12月22日前超时",cls:"",def:"线头外露"}
+];
+const ARREARS=[
+ {po:"PA07167738956429",no:"63271665446945127644218",rs:"售假罚款",tm:"2026-12-18 21:15:33",amt:"1,580",sub:"原 1,620，已缴纳 40"},
+ {po:"PA57897352614267",no:"69682198947590472633902",rs:"虚假发货罚款",tm:"2026-12-19 21:16:20",amt:"1,240",sub:""},
+ {po:"PA07795894524663",no:"64786548870262520967324",rs:"违规判罚罚金",tm:"2026-12-20 10:52:52",amt:"860",sub:""},
+ {po:"PA07795894524701",no:"64786548870262520967388",rs:"延迟发货罚款",tm:"2026-12-21 09:12:07",amt:"500",sub:""}
 ];
 const PAYS=[
  {t:"篮球鞋造数 Wal1TgVL8U",sku:"WAL1TG8U-002",spec:"套装 2 数量×2 · 出价 ¥154",icon:"👟",amt:"¥400",due:"剩 20 分钟",cls:"hot",tag:"出价保证金"},
@@ -494,6 +534,17 @@ function renderDefects(){
    </div>`).join("");
 }
 
+function renderArrears(){
+  document.getElementById("arList").innerHTML=ARREARS.map(a=>`
+   <div class="ar">
+     <div class="ar-r"><span>订单号</span><b>${a.po}<i class="cp">⧉</i></b></div>
+     <div class="ar-r"><span>缴款单号</span><b>${a.no}</b></div>
+     <div class="ar-r"><span>欠款原因</span><b>${a.rs}<i class="inf">ⓘ</i></b></div>
+     <div class="ar-r"><span>欠款创建时间</span><b>${a.tm}</b></div>
+     <div class="ar-f"><i class="radio"></i><div><div class="ar-amt">¥${a.amt}</div>${a.sub?`<div class="ar-sub">${a.sub}</div>`:""}</div></div>
+   </div>`).join("");
+}
+
 function renderPays(){
   document.getElementById("payList").innerHTML=PAYS.map(p=>`
    <div class="pay">
@@ -531,6 +582,7 @@ function render(){
 const tabsEl=document.getElementById("tabs"), groupsEl=document.getElementById("groups");
 renderOrders();
 renderPays();
+renderArrears();
 renderDefects();
 render();
 function openView(v){ document.querySelectorAll(".ovl").forEach(o=>o.classList.toggle("on",o.dataset.view===v)); }
