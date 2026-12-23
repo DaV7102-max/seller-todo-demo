@@ -160,6 +160,7 @@
   .pay-b .m{font-size:12.5px;color:var(--ink-2);margin-top:7px}
   .pay-b .m b{font-size:15px;font-weight:800;color:var(--ink)}
   .pay-f{display:flex;align-items:center;margin-top:12px}
+  .pay-f .bref{font-size:12px;color:var(--ink-3)}
   .pay-f .tagx{font-size:11px;color:var(--teal-ink);border:1px solid var(--wash2);background:var(--wash);border-radius:4px;padding:2px 6px}
   .pay-f .btn{margin-left:auto}
   .df-h{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
@@ -168,9 +169,9 @@
   .df-link::after{content:"›";margin-left:auto;color:var(--ink-3);font-size:15px}
   .df-dots{font-size:17px;font-weight:800;color:var(--ink-3);letter-spacing:2px}
   .df-sell{margin-left:auto}
-  #defectList .pay{border-bottom:10px solid var(--bg)}
-  #defectList .pay:last-child{border-bottom:0}
-  #defectList .pay-b .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #defectList .pay,#returnList .pay{border-bottom:10px solid var(--bg)}
+  #defectList .pay:last-child,#returnList .pay:last-child{border-bottom:0}
+  #defectList .pay-b .t,#returnList .pay-b .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .p2-scroll::-webkit-scrollbar{display:none}
   .p2-nav{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
   .p2-nav .title{font-size:18px;font-weight:700}
@@ -400,8 +401,8 @@
       <div class="statusbar"><div>15:25</div><div class="mid"><span class="logo-dot">得</span>得物App</div>
         <div class="right"><svg width="17" height="11" viewBox="0 0 17 11" fill="#0E0F13"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><span class="bat">94</span></div></div>
       <div class="p2-nav"><div class="iconbtn" data-back="1">‹</div><div class="title">在售管理</div><div class="iconbtn" style="font-size:17px;visibility:hidden">⌕</div></div>
-      <div class="p2-tabs"><span class="on">待处理<i class="n">99+</i></span><span>出售中</span><span>已售罄</span><span>已取消</span><span style="margin-left:auto">筛选 ⌗</span></div>
-      <div class="subtabs"><span class="on">待支付</span><span>待发货入仓</span><span>瑕疵待处理<i class="n">17</i></span><span>待出价<i class="n">989</i></span></div>
+      <div class="p2-tabs"><span class="on">待处理<i class="n">99+</i></span><span>出售中</span><span>已售罄</span><span>已取消</span><span data-nav="defect">瑕疵品<i class="n">17</i></span><span style="margin-left:auto">筛选 ⌗</span></div>
+      <div class="subtabs"><span class="on">待支付</span><span>待发货入仓</span><span>待出价<i class="n">989</i></span></div>
       <div class="p2-scroll">
         <div class="p2-filters"><button>预付款状态<i>⌄</i></button></div>
         <div id="payList"></div>
@@ -420,15 +421,26 @@
         <button class="ar-go">立即缴款</button>
       </div>
     </div>
+    <div class="ovl" data-view="bid">
+      <div class="statusbar"><div>15:25</div><div class="mid"><span class="logo-dot">得</span>得物App</div>
+        <div class="right"><svg width="17" height="11" viewBox="0 0 17 11" fill="#0E0F13"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><span class="bat">94</span></div></div>
+      <div class="p2-nav"><div class="iconbtn" data-back="1">‹</div><div class="title">在售管理</div><div class="iconbtn" style="font-size:17px;visibility:hidden">⌕</div></div>
+      <div class="p2-tabs"><span>待处理<i class="n">99+</i></span><span class="on">待出售</span><span>已售罄</span><span>已取消</span><span style="margin-left:auto">筛选 ⌗</span></div>
+      <div class="subtabs"><span class="on">已入仓待出价<i class="n">12</i></span><span>出售中</span><span>已下架</span></div>
+      <div class="p2-scroll"><div id="bidList"></div></div>
+      <div class="p2-bar"><button><em>▣</em>批量出价</button><button class="soft">一键出价更轻松<span class="ar">›</span></button></div>
+    </div>
     <div class="ovl" data-view="defect">
       <div class="statusbar"><div>15:25</div><div class="mid"><span class="logo-dot">得</span>得物App</div>
         <div class="right"><svg width="17" height="11" viewBox="0 0 17 11" fill="#0E0F13"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><span class="bat">94</span></div></div>
-      <div class="p2-nav"><div class="iconbtn" data-back="1">‹</div><div class="title">瑕疵品处理</div><div class="iconbtn" style="font-size:17px;visibility:hidden">⌕</div></div>
+      <div class="p2-nav"><div class="iconbtn" data-back="1">‹</div><div class="title">在售管理</div><div class="iconbtn" style="font-size:17px;visibility:hidden">⌕</div></div>
+      <div class="p2-tabs"><span data-nav="pay">待处理<i class="n">99+</i></span><span>出售中</span><span>已售罄</span><span>已取消</span><span class="on">瑕疵品<i class="n">17</i></span><span style="margin-left:auto">筛选 ⌗</span></div>
       <div class="p2-scroll">
-        <div class="tri"><span class="on">商品库存</span><span>退回单</span></div>
+        <div class="tri" id="defectTri"><span class="on" data-dtab="stock">商品库存</span><span data-dtab="returns">退回单</span></div>
         <div id="defectList"></div>
+        <div id="returnList" style="display:none"></div>
       </div>
-      <div class="p2-bar"><button><em>↩</em>批量取回</button><button><em>🏷</em>批量出价</button></div>
+      <div class="p2-bar" id="defectBar"><button><em>↩</em>批量取回</button><button><em>🏷</em>批量出价</button></div>
     </div>
     <div class="ovl" data-view="odetail">
       <div class="statusbar"><div>14:10</div><div class="mid"><span class="logo-dot">得</span>得物App</div>
@@ -506,6 +518,9 @@ const TASKS=[
    items:[{icon:"👟",n:"篮球鞋造数 Pt752RqZqg",t:"21 小时 50 分",sfx:"后退回",hot:true},
           {icon:"👜",n:"单肩斜挎包 中号",t:"22 小时 30 分",sfx:"后退回",hot:true}],
    more:"还有 9 件待处理",nav:"defect",noFoot:true,act:"去处理"},
+{id:"bid",tab:"pre",lv:"库存待出价",name:"12 件库存待出价",icon:"🏷️",unit:"件",count:12,noDue:true,
+   note:"您有 12 件库存查验鉴别通过已经上架，出价后即可售卖",act:"去出价",nav:"bid"},
+
  {id:"pay",tab:"post",nav:"arrears",lv:"缴款单",name:"4 单缴款单待缴纳",icon:"💳",unit:"笔",count:4,noDue:true,note:"您有 4 笔平台服务费缴款单待缴纳，最近 1 笔将在 3 天后到期，逾期未缴将从货款余额中扣除，请尽快缴纳",amount:"需缴纳总额 ¥4,180",act:"去缴纳",batch:true},
 {id:"viol",tab:"pre",kt:1,lv:"违规单待处理",name:"4 单违规单待处理",icon:"⚠️",unit:"单",count:4,noDue:true,
    lead:['<b class="td">3 单可整改</b>：整改通过后，处罚将自动撤销',
@@ -519,11 +534,21 @@ const DEFECTS=[
  {no:"P26103943860546",t:"da Nike 男女同款 爆款商务英伦国风德训鞋",sku:"nike-a3S0VfW",spec:"42 数量×1",icon:"👟"},
  {no:"P26104041680248",t:"da Nike 男女同款 爆款商务英伦国风德训鞋",sku:"nike-a3S0VfW",spec:"40 数量×1",icon:"👟"}
 ];
+const RETURNS=[
+ {no:"R261102774310256",t:"da Nike 男女同款 爆款商务英伦国风德训鞋",sku:"nike-a3S0VfW",spec:"42 数量×1",icon:"👟",st:"退回中",sub:"仓库已寄出 · 预计 12月25日 送达",track:"SF7188226633666",btn:"物流详情"},
+ {no:"R261103774310988",t:"单肩斜挎包 中号",sku:"BAG-SL-011",spec:"棕色 数量×1",icon:"👜",st:"待寄出",sub:"请在 3 天内安排退回，超时自动作废",track:"",btn:"填写单号"},
+ {no:"R261104774311203",t:"篮球鞋造数 Pt752RqZqg",sku:"PT752RQ-009",spec:"套装 2 数量×1",icon:"👟",st:"已签收",sub:"退回完成 · 12月20日 签收",track:"",btn:"查看详情"}
+];
 const ARREARS=[
  {po:"PA07167738956429",no:"63271665446945127644218",rs:"售假罚款",tm:"2026-12-18 21:15:33",amt:"1,580",sub:"原 1,620，已缴纳 40"},
  {po:"PA57897352614267",no:"69682198947590472633902",rs:"虚假发货罚款",tm:"2026-12-19 21:16:20",amt:"1,240",sub:""},
  {po:"PA07795894524663",no:"64786548870262520967324",rs:"违规判罚罚金",tm:"2026-12-20 10:52:52",amt:"860",sub:""},
  {po:"PA07795894524701",no:"64786548870262520967388",rs:"延迟发货罚款",tm:"2026-12-21 09:12:07",amt:"500",sub:""}
+];
+const BIDS=[
+ {t:"👟",n:"篮球鞋造数 Wal1TgVL8U",sp:"套装 2 数量×10",no:"货号：篮球鞋造数 Wal1TgVL8U",ref:"同行最低 ¥154",st:"入仓",tag:"待卖家出价"},
+ {t:"👟",n:"篮球鞋造数 Pt752RqZqg",sp:"套装 2 数量×9",no:"货号：篮球鞋造数 Pt752RqZqg",ref:"同行最低 ¥149",st:"入仓",tag:"待卖家出价"},
+ {t:"🧴",n:"精华套装 50 mL×2",sp:"套装 3 数量×4",no:"货号：精华套装 50mL",ref:"同行最低 ¥1,180",st:"入仓",tag:"待卖家出价"}
 ];
 const PAYS=[
  {t:"篮球鞋造数 Wal1TgVL8U",sku:"WAL1TG8U-002",spec:"套装 2 数量×2 · 出价 ¥154",icon:"👟",amt:"¥400",due:"剩 20 分钟",cls:"hot",tag:"出价保证金"},
@@ -635,6 +660,30 @@ function renderDefects(){
      <div class="pay-f"><span class="df-dots">···</span><button class="btn pri df-sell">继续出售</button></div>
    </div>`).join("");
 }
+function renderReturns(){
+  document.getElementById("returnList").innerHTML=RETURNS.map(r=>`
+   <div class="pay">
+     <div class="df-h"><span class="badge">退回</span><span>${r.st}</span><span class="no">${r.no}</span></div>
+     <div class="pay-b">
+       <div class="thumb">${r.icon}</div>
+       <div class="info"><div class="t">${r.t}</div><div class="s">${r.spec}</div><div class="s">${r.sku}</div></div>
+     </div>
+     <div class="df-link">${r.sub}${r.track?` · 运单 ${r.track}`:""}</div>
+     <div class="pay-f"><span class="df-dots">···</span><button class="btn pri df-sell">${r.btn}</button></div>
+   </div>`).join("");
+}
+
+function renderBids(){
+  document.getElementById("bidList").innerHTML=BIDS.map(b=>`
+   <div class="pay">
+     <div class="pay-h"><span class="nm">${b.tag}</span><span class="odue">${b.st}</span></div>
+     <div class="pay-b">
+       <div class="thumb">${b.t}</div>
+       <div class="info"><div class="t">${b.n}</div><div class="s">${b.sp}</div><div class="s">${b.no}</div></div>
+     </div>
+     <div class="pay-f"><span class="bref">${b.ref}</span><button class="btn">库存信息</button><button class="btn pri" style="margin-left:8px">去出价</button></div>
+   </div>`).join("");
+}
 
 function renderArrears(){
   document.getElementById("arList").innerHTML=ARREARS.map(a=>`
@@ -685,10 +734,24 @@ const tabsEl=document.getElementById("tabs"), groupsEl=document.getElementById("
 renderOrders();
 renderPays();
 renderArrears();
+renderBids();
 renderDefects();
+renderReturns();
 render();
 function openView(v){ document.querySelectorAll(".ovl").forEach(o=>o.classList.toggle("on",o.dataset.view===v)); }
-document.querySelector(".phone").addEventListener("click",e=>{ if(e.target.closest("[data-back]")) openView(""); });
+document.querySelector(".phone").addEventListener("click",e=>{
+  if(e.target.closest("[data-back]")){ openView(""); return; }
+  const nav=e.target.closest("[data-nav]"); if(nav) openView(nav.dataset.nav);
+});
+const triEl=document.getElementById("defectTri");
+triEl.addEventListener("click",e=>{
+  const s=e.target.closest("[data-dtab]"); if(!s) return;
+  triEl.querySelectorAll("span").forEach(x=>x.classList.toggle("on",x===s));
+  const isRet=s.dataset.dtab==="returns";
+  document.getElementById("defectList").style.display=isRet?"none":"";
+  document.getElementById("returnList").style.display=isRet?"":"none";
+  document.getElementById("defectBar").style.display=isRet?"none":"flex";
+});
 [tabsEl,groupsEl].forEach(el=>el.addEventListener("click",e=>{
   const t=e.target.closest("[data-tab]"); if(t){ tab=t.dataset.tab; render(); document.getElementById("screen").scrollTo({top:0}); return; }
   const nav=e.target.closest("[data-nav]");
